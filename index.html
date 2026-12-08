@@ -187,7 +187,8 @@ footer .credit{flex-basis:100%;font-size:13px;opacity:.85}
   .callbar .btn{flex:1}
 }
 
-@media (max-width:520px){.slot{font-size:0}.hours li.today{flex-wrap:wrap}}
+@media (max-width:520px){.day,.ticks{display:none}.hours{margin-top:12px}.hours li.today .wd{display:none}.hours li.today .td::before,.hours li.today .td::after{content:none}}
+.td::before{content:'（'}.td::after{content:'）'}
 
 /* 捲動進場 */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity var(--d-reveal) var(--ease),transform var(--d-reveal) var(--ease)}
@@ -287,7 +288,7 @@ footer .credit{flex-basis:100%;font-size:13px;opacity:.85}
     <div class="head reveal"><h2 id="visitTitle">什麼時候來、怎麼來</h2></div>
     <div class="visit">
       <div class="box reveal">
-        <h3 id="dayTitle">今天的營業時段</h3>
+        <h3 id="dayTitle">營業時間</h3>
         <div class="day" id="day" aria-hidden="true"></div>
         <div class="ticks num" aria-hidden="true"><span>10:00</span><span>15:30</span><span>21:00</span></div>
         <ul class="hours num" id="hours"></ul>
@@ -373,13 +374,13 @@ const now=new Date(),st=status(now);
 document.getElementById('dot').className='dot '+(st.open?'open':'closed');
 document.getElementById('statusText').textContent=st.text;
 document.getElementById('hours').innerHTML=[1,2,3,4,5,6,0].map(d=>
-  `<li class="${d===now.getDay()?'today':''}"><span>星期${DAYS[d]}${d===now.getDay()?'（今天）':''}</span>`+
+  `<li class="${d===now.getDay()?'today':''}"><span><span class="wd">星期${DAYS[d]}</span>${d===now.getDay()?'<span class="td">今天</span>':''}</span>`+
   (openDay(d)?`<span>${SLOTS.map(([s,e])=>fmt(s)+'–'+fmt(e)).join('、')}</span>`:'<span class="off">公休</span>')+'</li>').join('');
 
 // 一天時間軸：10:00–21:00
 const T0=600,T1=1260,pct=m=>((m-T0)/(T1-T0)*100).toFixed(2)+'%';
 const day=document.getElementById('day'),todayOpen=openDay(now.getDay());
-document.getElementById('dayTitle').textContent=todayOpen?'今天的營業時段':'今天公休，明天照常';
+document.getElementById('dayTitle').textContent=todayOpen?'營業時間':'今天公休，明天照常';
 day.innerHTML=(todayOpen?SLOTS.map(([s,e])=>`<div class="slot" style="left:${pct(s)};width:calc(${pct(e)} - ${pct(s)})">${fmt(s)}–${fmt(e)}</div>`).join(''):'')+
   (()=>{const m=now.getHours()*60+now.getMinutes();return m>=T0&&m<=T1?`<div class="now" style="left:${pct(m)}"></div>`:''})();
 
