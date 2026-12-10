@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#A3231A">
+<title>珍多福｜接單</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 老闆放在櫃台的平板：新單會響，按接單才算數，結帳後自動記帳 */
+:root{
+  --bg:#F3EFE9; --paper:#FBF9F5; --ink:#221A15; --soft:#5C4E45; --tone:#E9E3DA; --line:#DDD5CA;
+  --red:#A3231A; --red-d:#861A12; --yel:#F2C12E; --open:#2D7A4F;
+  --ease-std:cubic-bezier(.4,0,.2,1); --ease-out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:17px/1.6 "Noto Sans TC",system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.02em;background:var(--bg);color:var(--ink);padding-bottom:48px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+
+header{background:var(--red);color:#fff;padding:12px 0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top b{font-weight:900;color:var(--yel);font-size:20px;letter-spacing:.06em}
+.top a{color:#F7E3D9;font-size:15px;padding:10px 0}
+.stat{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.stat div{background:rgba(0,0,0,.16);padding:8px 12px;flex:1 1 120px}
+.stat small{display:block;font-size:14px;color:#F7E3D9}
+.stat strong{font-size:24px;font-weight:900;line-height:1.3}
+.stat .y strong{color:var(--yel)}
+.switch{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.switch button{min-height:44px;padding:0 14px;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:700;cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--yel);color:var(--ink)}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+@media (max-width:700px){.cols{grid-template-columns:1fr}}
+h2{font-size:20px;font-weight:900;margin-bottom:8px;display:flex;align-items:baseline;gap:8px}
+h2 small{font-size:15px;font-weight:500;color:var(--soft)}
+.card{background:var(--paper);padding:12px 14px;margin-bottom:10px;animation:in 300ms var(--ease-out)}
+.card.new{box-shadow:inset 6px 0 0 var(--yel)}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.card .hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card .no{font-size:28px;font-weight:900;color:var(--red)}
+.card .who{font-size:20px;font-weight:900}
+.card .tm{color:var(--soft);font-size:15px;margin-left:auto}
+.card ul{list-style:none;margin:6px 0}
+.card li{display:flex;justify-content:space-between;gap:12px;font-size:18px}
+.card li b{font-weight:900}
+.card .amt{font-size:20px;font-weight:900;text-align:right;border-top:1px solid var(--tone);padding-top:4px}
+.acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btn{min-height:52px;padding:0 18px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer;transition:background-color 150ms var(--ease-std),transform 100ms var(--ease-std)}
+.btn:active{transform:scale(.97)}
+.btn.big{flex:1}
+.btn.ok{background:var(--open)}
+.btn.ghost{background:var(--tone);color:var(--ink)}
+.btn.sm{min-height:44px;padding:0 12px;font-size:15px}
+@media (hover:hover){.btn:hover{background:var(--red-d)}.btn.ok:hover{background:#226140}.btn.ghost:hover{background:var(--line)}}
+.empty{background:var(--paper);padding:16px;color:var(--soft)}
+
+section{margin-top:28px}
+table{width:100%;border-collapse:collapse;background:var(--paper);font-size:16px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--tone);vertical-align:middle}
+th{font-size:14px;color:var(--soft);font-weight:500}
+td code{font:15px ui-monospace,Consolas,monospace;color:var(--soft);word-break:break-all}
+.fine{font-size:15px;color:var(--soft);margin-top:8px}
+details{margin-top:28px}
+summary{cursor:pointer;font-size:20px;font-weight:900;min-height:44px;display:flex;align-items:center}
+.done li{display:flex;gap:10px;padding:8px 12px;background:var(--paper);border-bottom:1px solid var(--tone)}
+.done{list-style:none}
+.done .s{color:var(--soft);margin-left:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><b>珍多福・接單</b><a href="admin.html" target="_top">看記帳 ›</a></div>
+    <div class="stat">
+      <div><small>待確認</small><strong class="num" id="nNew">0</strong></div>
+      <div><small>製作中</small><strong class="num" id="nOk">0</strong></div>
+      <div class="y"><small>今天已結帳</small><strong class="num" id="sDone">$0</strong></div>
+    </div>
+    <div class="switch">
+      <button type="button" id="sound" aria-pressed="false">提示音：關</button>
+      <button type="button" id="pause" aria-pressed="false">暫停線上點餐</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="cols">
+    <div><h2>待確認 <small>假單不理它，按「刪除」</small></h2><div id="colNew"></div></div>
+    <div><h2>製作中 <small>收完錢按「已結帳」</small></h2><div id="colOk"></div></div>
+  </div>
+
+  <details>
+    <summary>今天結束的單 <span class="num" id="nDone" style="margin-left:8px;font-weight:500;color:var(--soft)"></span></summary>
+    <ul class="done" id="done"></ul>
+  </details>
+
+  <section>
+    <h2>每桌的 QR code <small>網址裡的暗碼外流，就換新重印</small></h2>
+    <table><thead><tr><th>座位</th><th>QR code 的網址</th><th></th></tr></thead><tbody id="tables"></tbody></table>
+    <p class="fine"><button class="btn ghost sm" type="button" id="rotAll">全部換新</button></p>
+  </section>
+
+  <section>
+    <h2>停用的電話 <small>外帶沒來拿的</small></h2>
+    <table><tbody id="blocked"></tbody></table>
+  </section>
+</main>
+
+<script src="menu.js"></script>
+<script src="order-core.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id), {esc,money}=ZO;
+let seen=new Set(ZO.orders().map(o=>o.id)), soundOn=false, ctx;
+
+function beep(){
+  if(!soundOn)return;
+  ctx=ctx||new AudioContext();
+  [0,.18].forEach(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,ctx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.15);o.connect(g).connect(ctx.destination);o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.16)});
+}
+$('sound').onclick=()=>{soundOn=!soundOn;$('sound').setAttribute('aria-pressed',soundOn);$('sound').textContent='提示音：'+(soundOn?'開':'關');if(soundOn)beep()};
+$('pause').onclick=()=>{ZO.set(ZO.PAUSE,!ZO.get(ZO.PAUSE,false));render()};
+
+const who=o=>o.seat==='外帶'?`外帶 <span class="num">${o.phone.slice(0,4)}-${o.phone.slice(4,7)}-${o.phone.slice(7)}</span>`:ZO.seatName(o.seat);
+function card(o){
+  const btns=o.st==='new'
+    ?`<button class="btn big" data-a="ok" data-id="${o.id}">接單</button><button class="btn ghost" data-a="void" data-id="${o.id}">刪除</button>`
+    :`<button class="btn ok big" data-a="done" data-id="${o.id}">已結帳 ${money(o.amt)}</button>`+
+     (o.seat==='外帶'?`<button class="btn ghost" data-a="noshow" data-id="${o.id}">沒來拿</button>`:`<button class="btn ghost" data-a="void" data-id="${o.id}">取消</button>`);
+  return `<article class="card ${o.st}"><div class="hd"><span class="no num">#${o.no}</span><span class="who">${who(o)}</span><span class="tm num">${o.t}</span></div>
+    <ul>${o.items.map(i=>`<li><span>${esc(i.n)}</span><b class="num">×${i.q}</b></li>`).join('')}</ul>
+    <div class="amt num">${money(o.amt)}</div><div class="acts">${btns}</div></article>`;
+}
+
+function render(){
+  const day=ZO.ymd(), all=ZO.orders(), today=all.filter(o=>o.d===day);
+  const nw=all.filter(o=>o.st==='new'), ok=all.filter(o=>o.st==='ok'), fin=today.filter(o=>!ZO.isOpen(o));
+  $('colNew').innerHTML=nw.length?nw.map(card).join(''):'<p class="empty">沒有新單。</p>';
+  $('colOk').innerHTML=ok.length?ok.map(card).join(''):'<p class="empty">沒有在做的單。</p>';
+  $('nNew').textContent=nw.length;$('nOk').textContent=ok.length;
+  $('sDone').textContent=money(fin.filter(o=>o.st==='done').reduce((a,o)=>a+o.amt,0));
+  $('nDone').textContent=fin.length?`${fin.length} 張`:'';
+  $('done').innerHTML=fin.reverse().map(o=>`<li><span class="num">#${o.no}</span><span>${who(o)}</span><span class="num">${money(o.amt)}</span><span class="s">${o.st==='done'?'已結帳':'已刪除'}</span></li>`).join('')||'<li>還沒有。</li>';
+  const paused=ZO.get(ZO.PAUSE,false);
+  $('pause').setAttribute('aria-pressed',paused);$('pause').textContent=paused?'已暫停，按這裡恢復':'暫停線上點餐';
+  const base=new URL('.',location.href).href;
+  $('tables').innerHTML=ZO.SEATS.map(s=>`<tr><td><b>${ZO.seatName(s)}</b></td><td><code>${esc(base+ZO.link(s))}</code></td><td><button class="btn ghost sm" data-rot="${esc(s)}">換新</button></td></tr>`).join('');
+  const bl=ZO.get(ZO.BLOCKED,[]);
+  $('blocked').innerHTML=bl.length?bl.map(p=>`<tr><td class="num">${p}</td><td style="text-align:right"><button class="btn ghost sm" data-unblock="${p}">解除</button></td></tr>`).join(''):'<tr><td>沒有。</td></tr>';
+  document.title=(nw.length?`(${nw.length}) `:'')+'珍多福｜接單';
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a){
+    const id=b.dataset.id,o=ZO.orders().find(x=>x.id===id);if(!o)return;
+    if(b.dataset.a==='noshow'){ZO.set(ZO.BLOCKED,[...new Set([...ZO.get(ZO.BLOCKED,[]),o.phone])]);ZO.setState(id,'void')}
+    else ZO.setState(id,b.dataset.a);
+    render();
+  }else if(b.dataset.rot){ZO.rotate(b.dataset.rot);render()}
+  else if(b.dataset.unblock){ZO.set(ZO.BLOCKED,ZO.get(ZO.BLOCKED,[]).filter(p=>p!==b.dataset.unblock));render()}
+});
+$('rotAll').onclick=()=>{if(confirm('所有桌子的 QR code 都要重印，確定換新？')){ZO.rotate();render()}};
+
+// 客人在別的分頁送單時更新（上線版改成伺服器推播）
+addEventListener('storage',e=>{
+  if(![ZO.ORDERS,ZO.TABLES,ZO.PAUSE,ZO.BLOCKED,null].includes(e.key))return;
+  const fresh=ZO.orders().filter(o=>!seen.has(o.id));fresh.forEach(o=>seen.add(o.id));
+  if(fresh.some(o=>o.st==='new'))beep();
+  render();
+});
+render();
+}
+</script>
+</body>
+</html>

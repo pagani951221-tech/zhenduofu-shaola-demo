@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#A3231A">
+<title>珍多福｜掃碼點餐示範</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 給店家看的示範：左邊是客人手機，右邊是老闆櫃台平板，同一台裝置上互通 */
+:root{
+  --bg:#F3EFE9; --paper:#FBF9F5; --ink:#221A15; --soft:#5C4E45; --tone:#E9E3DA; --line:#DDD5CA;
+  --red:#A3231A; --red-d:#861A12; --yel:#F2C12E;
+  --ease-std:cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{font:17px/1.6 "Noto Sans TC",system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.02em;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button{font:inherit;color:inherit}
+.intro{padding:14px 20px 10px;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.intro h1{font-size:clamp(22px,2.4vw,30px);font-weight:900;line-height:1.3}
+.intro h1 span{color:var(--red)}
+.intro p{color:var(--soft);font-size:16px;max-width:40em}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ctl small{color:var(--soft);font-size:14px;margin-right:2px}
+.chip{min-height:44px;min-width:44px;padding:0 12px;border:0;background:var(--paper);font-weight:700;cursor:pointer;transition:background-color 150ms var(--ease-std)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip.ghost{background:transparent;color:var(--soft);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+@media (hover:hover){.chip:not([aria-pressed="true"]):hover{background:var(--tone)}}
+
+.tabs{display:none;padding:0 16px 8px;gap:6px}
+.tabs button{flex:1;min-height:48px;border:0;background:var(--paper);font-weight:900;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--red);color:#fff}
+.stage{flex:1;display:flex;gap:20px;padding:0 20px 20px;min-height:0}
+.pane{display:flex;flex-direction:column;min-height:0}
+.pane > b{font-size:15px;color:var(--soft);margin-bottom:6px}
+.phone{flex:none;width:390px}
+.phone iframe{border:10px solid var(--ink);border-radius:28px;background:var(--bg)}
+.pad{flex:1}
+.pad iframe{border:10px solid #3A302A;border-radius:16px;background:var(--bg)}
+iframe{flex:1;width:100%;min-height:560px}
+@media (max-width:900px){
+  body{height:auto}
+  .tabs{display:flex}
+  .stage{padding:0 16px 16px}
+  .phone,.pad{width:100%}
+  .pane > b{display:none}
+  .pane iframe{border:0;border-radius:0;height:calc(100dvh - 150px);flex:none}
+  .pane:not(.on){display:none}
+}
+</style>
+</head>
+<body>
+<div class="intro">
+  <div>
+    <h1>客人掃碼點餐，<span>單直接跳到櫃台</span></h1>
+    <p>左邊用客人的身分點餐、送出，右邊老闆按「接單」，收完錢按「已結帳」，這筆就自動記進帳本。</p>
+  </div>
+  <div class="ctl" id="seats"><small>客人坐在</small></div>
+</div>
+<div class="tabs" role="tablist">
+  <button role="tab" id="tPhone" aria-selected="true">客人手機</button>
+  <button role="tab" id="tPad" aria-selected="false">老闆接單 <span id="badge"></span></button>
+</div>
+<div class="stage">
+  <div class="pane phone on" id="pPhone"><b>客人手機（掃桌上的 QR code）</b><iframe id="fPhone" title="客人點餐畫面"></iframe></div>
+  <div class="pane pad" id="pPad"><b>老闆櫃台的平板或手機</b><iframe id="fPad" src="counter.html" title="老闆接單畫面"></iframe></div>
+</div>
+
+<script src="menu.js"></script>
+<script src="order-core.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+let seat='3';
+$('seats').insertAdjacentHTML('beforeend',ZO.SEATS.map(s=>`<button class="chip" data-s="${s}" aria-pressed="${s===seat}">${s==='外帶'?'外帶':s+' 桌'}</button>`).join('')+
+  '<button class="chip ghost" id="reset" type="button">清空示範單</button>');
+const load=()=>{$('fPhone').src=ZO.link(seat)};
+$('seats').addEventListener('click',e=>{
+  const b=e.target.closest('[data-s]');if(!b)return;
+  seat=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  localStorage.removeItem(ZO.LAST);load(); // 換一位客人，30 秒限制重新算
+});
+// 清掉示範單，以及從示範單記進帳本的那幾筆（老闆自己記的不動）
+$('reset').onclick=()=>{
+  if(!confirm('清掉所有示範的訂單，和它們記進帳本的收入？'))return;
+  [ZO.ORDERS,ZO.LAST,ZO.MINE,ZO.PAUSE,ZO.BLOCKED].forEach(k=>localStorage.removeItem(k));
+  ZO.set(ZO.BOOK,ZO.get(ZO.BOOK,[]).filter(r=>!r.o));
+  load();$('fPad').contentWindow.location.reload();
+};
+// 手機寬度：分頁切換，老闆那頁有新單就顯示數字
+const tab=p=>{$('pPhone').classList.toggle('on',p==='phone');$('pPad').classList.toggle('on',p==='pad');$('tPhone').setAttribute('aria-selected',p==='phone');$('tPad').setAttribute('aria-selected',p==='pad')};
+$('tPhone').onclick=()=>tab('phone');$('tPad').onclick=()=>tab('pad');
+const badge=()=>{const n=ZO.orders().filter(o=>o.st==='new').length;$('badge').textContent=n?`(${n})`:''};
+addEventListener('storage',badge);
+ZO.tables();load();badge();
+}
+</script>
+</body>
+</html>
