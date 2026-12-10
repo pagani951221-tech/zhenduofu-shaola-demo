@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#A3231A">
+<title>珍多福｜老闆記帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 老闆在店裡用手機記帳：一手拿手機，點菜名就記一筆。資料只存在這支手機的瀏覽器裡。 */
+:root{
+  --bg:#F3EFE9; --paper:#FBF9F5; --ink:#221A15; --soft:#5C4E45; --tone:#E9E3DA; --line:#DDD5CA;
+  --red:#A3231A; --red-d:#861A12; --yel:#F2C12E; --open:#2D7A4F;
+  --ease-std:cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:17px/1.6 "Noto Sans TC",system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.02em;background:var(--bg);color:var(--ink);padding-bottom:96px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* 頂部：日期與今日合計 */
+header{background:var(--red);color:#fff;padding:12px 0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top b{font-weight:900;color:var(--yel);font-size:20px;letter-spacing:.06em}
+.top a{color:#F7E3D9;font-size:15px;padding:10px 0}
+.day{display:flex;align-items:center;gap:8px;margin-top:10px}
+.day button{width:48px;height:48px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
+.day input{flex:1;height:48px;border:0;background:#fff;color:var(--ink);padding:0 12px;font-weight:700;font-size:18px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.sum div{background:rgba(0,0,0,.16);padding:10px 12px}
+.sum small{display:block;font-size:14px;color:#F7E3D9}
+.sum strong{font-size:clamp(22px,6vw,30px);font-weight:900;line-height:1.3}
+.sum .net strong{color:var(--yel)}
+
+section{margin-top:28px}
+h2{font-size:21px;font-weight:900;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+h2 small{font-size:14px;font-weight:500;color:var(--soft)}
+
+/* 點菜名記收入 */
+.cat{font-size:14px;color:var(--soft);margin:14px 0 6px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.item{position:relative;min-height:64px;border:0;background:var(--paper);text-align:left;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;transition:background-color 150ms var(--ease-std),transform 100ms var(--ease-std)}
+.item:active{transform:scale(.97);background:var(--tone)}
+.item span{font-weight:700;line-height:1.3}
+.item em{font-style:normal;color:var(--soft);font-size:15px}
+.item i{position:absolute;top:6px;right:8px;font-style:normal;font-size:14px;font-weight:700;color:var(--red)}
+
+/* 表單 */
+.form{background:var(--paper);padding:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--tone);font-size:16px}
+.chips input:checked+span{background:var(--ink);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--yel)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row input{height:52px;border:1px solid var(--line);background:#fff;padding:0 12px}
+.row .amt{width:140px;font-size:20px;font-weight:700}
+.row .note{flex:1 1 160px}
+.btn{min-height:52px;padding:0 22px;border:0;background:var(--red);color:#fff;font-weight:700;cursor:pointer;transition:background-color 150ms var(--ease-std),transform 100ms var(--ease-std)}
+.btn:active{transform:scale(.97)}
+.btn.ink{background:var(--ink)}
+.btn.ghost{background:var(--tone);color:var(--ink)}
+@media (hover:hover){.btn:hover{background:var(--red-d)}.btn.ink:hover{background:#000}.btn.ghost:hover{background:var(--line)}.item:hover{background:#fff}}
+
+/* 明細 */
+.list{list-style:none;background:var(--paper)}
+.list li{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--tone)}
+.list li:last-child{border-bottom:0}
+.list .t{color:var(--soft);font-size:14px;width:44px}
+.list .w{flex:1;line-height:1.35}
+.list .w small{display:block;color:var(--soft);font-size:14px}
+.list .a{font-weight:700}
+.list .a.out{color:var(--red)}
+.del{width:44px;height:44px;border:0;background:transparent;color:var(--soft);font-size:20px;cursor:pointer}
+.empty{background:var(--paper);padding:16px;color:var(--soft)}
+
+/* 本月 */
+.month{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.month div{background:var(--paper);padding:10px 12px}
+.month small{display:block;font-size:14px;color:var(--soft)}
+.month strong{font-size:22px;font-weight:900}
+table{width:100%;border-collapse:collapse;background:var(--paper);margin-top:8px;font-size:16px}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--tone)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:14px;color:var(--soft);font-weight:500}
+.bar{display:flex;align-items:center;gap:8px}
+.bar span{height:10px;background:var(--red);display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:620px){.two{grid-template-columns:1fr}}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.fine{font-size:15px;color:var(--soft);margin-top:10px}
+
+/* 提示列 */
+.toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;max-width:calc(100% - 24px);transition:opacity 200ms var(--ease-std),transform 200ms var(--ease-std)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{min-height:44px;padding:0 14px;border:0;background:var(--yel);color:var(--ink);font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><b>珍多福・老闆記帳</b><a href="./">回網站</a></div>
+    <div class="day">
+      <button type="button" id="prev" aria-label="前一天">‹</button>
+      <input type="date" id="date" aria-label="記帳日期">
+      <button type="button" id="next" aria-label="後一天">›</button>
+    </div>
+    <div class="sum" aria-live="polite">
+      <div><small>收入</small><strong class="num" id="sIn">$0</strong></div>
+      <div><small>支出</small><strong class="num" id="sOut">$0</strong></div>
+      <div class="net"><small>淨賺</small><strong class="num" id="sNet">$0</strong></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>賣出一份，點一下 <small>點錯可以按「復原」</small></h2>
+    <div id="menu"></div>
+  </section>
+
+  <section>
+    <h2>其他收入</h2>
+    <form class="form row" id="inForm">
+      <input class="amt num" id="inAmt" type="number" inputmode="numeric" min="1" placeholder="金額" aria-label="收入金額" required>
+      <input class="note" id="inNote" placeholder="例如：外送平台撥款、加飯" aria-label="收入說明">
+      <button class="btn ink">記收入</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>記支出</h2>
+    <form class="form" id="outForm">
+      <div class="chips" id="cats"></div>
+      <div class="row">
+        <input class="amt num" id="outAmt" type="number" inputmode="numeric" min="1" placeholder="金額" aria-label="支出金額" required>
+        <input class="note" id="outNote" placeholder="例如：鴨 10 隻、瓦斯一桶" aria-label="支出說明">
+        <button class="btn">記支出</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>這天的明細 <small id="cnt"></small></h2>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <section>
+    <h2 id="mTitle">本月</h2>
+    <div class="month">
+      <div><small>收入</small><strong class="num" id="mIn">$0</strong></div>
+      <div><small>支出</small><strong class="num" id="mOut">$0</strong></div>
+      <div><small>淨賺</small><strong class="num" id="mNet">$0</strong></div>
+    </div>
+    <div class="two">
+      <div><table><thead><tr><th>賣最好</th><th>份數</th><th>金額</th></tr></thead><tbody id="top"></tbody></table></div>
+      <div><table><thead><tr><th>支出項目</th><th>金額</th></tr></thead><tbody id="outCat"></tbody></table></div>
+    </div>
+    <table><thead><tr><th>日期</th><th>收入</th><th>支出</th><th>淨賺</th></tr></thead><tbody id="days"></tbody></table>
+  </section>
+
+  <section>
+    <h2>匯出與備份</h2>
+    <div class="tools">
+      <button class="btn ink" type="button" id="csv">本月匯出 Excel</button>
+      <button class="btn ghost" type="button" id="backup">下載備份檔</button>
+      <label class="btn ghost" style="display:inline-flex;align-items:center">還原備份<input type="file" id="restore" accept="application/json" hidden></label>
+    </div>
+    <p class="fine">帳目只存在這支手機的瀏覽器裡，不會上傳到網路。清除瀏覽器資料或換手機前，先按「下載備份檔」，之後用「還原備份」放回來。建議每週備份一次。</p>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"><span id="tMsg"></span><button type="button" id="undo">復原</button></div>
+
+<script src="menu.js"></script>
+<script>
+{
+const KEY='zdf-book-v1';
+const OUTCATS=['食材','包材','瓦斯水電','租金','薪水','雜支'];
+const $=id=>document.getElementById(id);
+const money=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US');
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let book=[];
+try{book=JSON.parse(localStorage.getItem(KEY))||[]}catch{book=[]}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(book));
+let day=ymd(new Date());
+let last=null;
+
+// 一筆：{id, d:日期, t:時間, k:'in'|'out', a:金額, n:名稱, c:支出分類}
+function add(e){
+  const now=new Date();
+  e={id:now.getTime()+Math.random(),d:day,t:`${pad(now.getHours())}:${pad(now.getMinutes())}`,...e};
+  book.push(e);save();render();
+  last=e;toast(`${e.n} ${money(e.k==='out'?-e.a:e.a)} 已記`);
+}
+const sum=(rows,k)=>rows.filter(r=>r.k===k).reduce((s,r)=>s+r.a,0);
+
+// 菜單按鈕
+let html='',cat='';
+MENU.forEach((m,i)=>{
+  if(m.cat!==cat){if(cat)html+='</div>';cat=m.cat;html+=`<p class="cat">${esc(cat)}</p><div class="grid">`}
+  html+=`<button type="button" class="item" data-i="${i}"><span>${esc(m.name)}</span><em class="num">$${m.price}</em><i data-c="${esc(m.name)}"></i></button>`;
+});
+$('menu').innerHTML=html+'</div>';
+$('menu').addEventListener('click',e=>{
+  const b=e.target.closest('[data-i]');if(!b)return;
+  const m=MENU[+b.dataset.i];add({k:'in',a:m.price,n:m.name});
+});
+$('cats').innerHTML=OUTCATS.map((c,i)=>`<label><input type="radio" name="oc" value="${c}" ${i?'':'checked'}><span>${c}</span></label>`).join('');
+
+$('inForm').addEventListener('submit',e=>{
+  e.preventDefault();const a=Math.round(+$('inAmt').value);if(a<=0)return;
+  add({k:'in',a,n:$('inNote').value.trim()||'其他收入'});$('inAmt').value='';$('inNote').value='';
+});
+$('outForm').addEventListener('submit',e=>{
+  e.preventDefault();const a=Math.round(+$('outAmt').value);if(a<=0)return;
+  const c=document.querySelector('[name=oc]:checked').value;
+  add({k:'out',a,c,n:$('outNote').value.trim()||c});$('outAmt').value='';$('outNote').value='';
+});
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  const i=book.findIndex(r=>String(r.id)===b.dataset.del);if(i<0)return;
+  last=book[i];book.splice(i,1);save();render();last={...last,removed:true};toast(`已刪除 ${last.n}`);
+});
+
+// 復原：剛記的刪掉，剛刪的放回去
+$('undo').addEventListener('click',()=>{
+  if(!last)return;
+  if(last.removed){const {removed,...r}=last;book.push(r)}else book=book.filter(r=>r.id!==last.id);
+  last=null;save();render();hideToast();
+});
+let tt;
+function toast(msg){$('tMsg').textContent=msg;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(hideToast,5000)}
+function hideToast(){$('toast').classList.remove('on')}
+
+// 日期
+$('date').value=day;
+$('date').addEventListener('change',()=>{if($('date').value){day=$('date').value;render()}});
+const shift=n=>{const d=new Date(day+'T12:00');d.setDate(d.getDate()+n);day=ymd(d);$('date').value=day;render()};
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
+
+function render(){
+  const rows=book.filter(r=>r.d===day).sort((a,b)=>a.t<b.t?1:-1);
+  const i=sum(rows,'in'),o=sum(rows,'out');
+  $('sIn').textContent=money(i);$('sOut').textContent=money(o);$('sNet').textContent=money(i-o);
+  const counts={};rows.filter(r=>r.k==='in').forEach(r=>counts[r.n]=(counts[r.n]||0)+1);
+  document.querySelectorAll('[data-c]').forEach(el=>el.textContent=counts[el.dataset.c]?'×'+counts[el.dataset.c]:'');
+  $('cnt').textContent=rows.length?`${rows.length} 筆`:'';
+  $('list').innerHTML=rows.length?rows.map(r=>`<li><span class="t num">${r.t}</span><span class="w">${esc(r.n)}${r.k==='out'?`<small>支出・${esc(r.c)}</small>`:''}</span><span class="a num ${r.k}">${money(r.k==='out'?-r.a:r.a)}</span><button type="button" class="del" data-del="${r.id}" aria-label="刪除 ${esc(r.n)}">×</button></li>`).join(''):'<li class="empty">這天還沒有記帳。</li>';
+
+  // 本月
+  const ym=day.slice(0,7),mr=book.filter(r=>r.d.startsWith(ym));
+  const mi=sum(mr,'in'),mo=sum(mr,'out');
+  $('mTitle').textContent=`${+ym.slice(0,4)} 年 ${+ym.slice(5)} 月`;
+  $('mIn').textContent=money(mi);$('mOut').textContent=money(mo);$('mNet').textContent=money(mi-mo);
+  const it={};mr.filter(r=>r.k==='in'&&MENU.some(m=>m.name===r.n)).forEach(r=>{it[r.n]=it[r.n]||{q:0,a:0};it[r.n].q++;it[r.n].a+=r.a});
+  const tops=Object.entries(it).sort((a,b)=>b[1].q-a[1].q).slice(0,5);
+  $('top').innerHTML=tops.length?tops.map(([n,v])=>`<tr><td>${esc(n)}</td><td class="num">${v.q}</td><td class="num">${money(v.a)}</td></tr>`).join(''):'<tr><td colspan="3">還沒有資料</td></tr>';
+  const oc={};mr.filter(r=>r.k==='out').forEach(r=>oc[r.c]=(oc[r.c]||0)+r.a);
+  const ocs=Object.entries(oc).sort((a,b)=>b[1]-a[1]),max=ocs[0]?.[1]||1;
+  $('outCat').innerHTML=ocs.length?ocs.map(([c,a])=>`<tr><td><span class="bar">${esc(c)}<span style="width:${Math.max(4,a/max*60)}px"></span></span></td><td class="num">${money(a)}</td></tr>`).join(''):'<tr><td colspan="2">還沒有資料</td></tr>';
+  const ds=[...new Set(mr.map(r=>r.d))].sort().reverse();
+  $('days').innerHTML=ds.length?ds.map(d=>{const r=mr.filter(x=>x.d===d),a=sum(r,'in'),b=sum(r,'out');return `<tr><td>${+d.slice(5,7)}/${+d.slice(8)}</td><td class="num">${money(a)}</td><td class="num">${money(b)}</td><td class="num">${money(a-b)}</td></tr>`}).join(''):'<tr><td colspan="4">這個月還沒有資料</td></tr>';
+}
+
+// 匯出：Excel 用 UTF-8 BOM 才不會亂碼
+function download(name,text,type){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+$('csv').onclick=()=>{
+  const ym=day.slice(0,7),q=s=>`"${String(s).replace(/"/g,'""')}"`;
+  const rows=book.filter(r=>r.d.startsWith(ym)).sort((a,b)=>(a.d+a.t)<(b.d+b.t)?-1:1);
+  const csv=['日期,時間,收支,分類,項目,金額',...rows.map(r=>[r.d,r.t,r.k==='in'?'收入':'支出',r.c||'',q(r.n),r.k==='in'?r.a:-r.a].join(','))].join('\r\n');
+  download(`珍多福帳本-${ym}.csv`,'﻿'+csv,'text/csv');
+};
+$('backup').onclick=()=>download(`珍多福帳本備份-${ymd(new Date())}.json`,JSON.stringify(book),'application/json');
+$('restore').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const data=JSON.parse(await f.text());
+    if(!Array.isArray(data)||data.some(r=>!r.d||!r.k||typeof r.a!=='number'))throw 0;
+    if(!confirm(`備份檔有 ${data.length} 筆，要取代這支手機目前的 ${book.length} 筆嗎？`))return;
+    book=data;save();render();toast(`已還原 ${data.length} 筆`);last=null;
+  }catch{alert('這不是珍多福帳本的備份檔。')}
+  e.target.value='';
+});
+
+render();
+
+// 自我檢查
+console.assert(money(-1200)==='-$1,200'&&money(95)==='$95','money');
+console.assert(sum([{k:'in',a:95},{k:'out',a:30},{k:'in',a:5}],'in')===100,'sum');
+}
+</script>
+</body>
+</html>
