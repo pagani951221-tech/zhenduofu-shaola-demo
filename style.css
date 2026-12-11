@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Huninn&display=swap');
 /* 三個小店示範站共用的樣式（珍多福燒臘、禾舍、紅線茶鋪）。改這份要三站一起換。
    店家顏色寫在各站 index.html 的 :root（--brand、--brand-d、--hi、--sign-fg）；
    這裡只管「風格」：html[data-style] = sign 招牌風／cafe 咖啡館風／tea 茶行價目板風。 */
@@ -63,8 +64,9 @@ section{padding:clamp(64px,10vw,140px) 0 0}
 /* 價目表 */
 .wall{display:grid;grid-template-columns:7fr 5fr;margin:0 var(--m);background:var(--paper);border-radius:var(--r);overflow:clip}
 .board{padding:12px clamp(20px,3vw,40px) 36px}
-.cat{font:700 18px var(--body);color:var(--brand-text,var(--brand));margin:24px 0 4px}
-.cat small{font-size:15px;font-weight:500;color:var(--soft);margin-left:8px}
+.cat{display:flex;align-items:baseline;gap:10px;font:700 18px var(--body);color:var(--brand-text,var(--brand));margin:28px 0 6px}
+.cat::after{content:"";flex:1;height:1px;background:currentColor;opacity:.22;align-self:center}
+.cat small{font-size:15px;font-weight:500;color:var(--soft)}
 .rows{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
 .row{display:flex;align-items:center;gap:6px}
 .pick{flex:1;display:flex;justify-content:space-between;align-items:center;white-space:nowrap;gap:12px;min-height:56px;padding:6px 12px;margin-left:-12px;border:0;border-radius:var(--rb);background:transparent;font:700 clamp(17px,1.35vw,20px) var(--body);color:var(--ink);text-align:left;cursor:pointer;transition:background-color 150ms var(--ease-std)}
@@ -159,11 +161,12 @@ footer .credit{font-size:15px;max-width:46em}
 }
 
 /* 換風格（只有示範站有）：桌機在右下角，手機在底部按鈕列上面 */
-.styler{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:4px;background:#fff;color:#222;padding:6px;border-radius:999px;box-shadow:0 8px 28px -8px rgba(0,0,0,.35);font:500 14px var(--body)}
-.styler b{padding:0 8px 0 10px;font-weight:700}
+.styler{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#222;padding:6px;border-radius:999px;box-shadow:0 8px 28px -8px rgba(0,0,0,.35);font:500 14px var(--body)}
+.styler b{padding:0 8px 0 10px;font-weight:700;white-space:nowrap;flex:none}
+.styler button{flex:none;white-space:nowrap}
 .styler button{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:transparent;font:700 14px var(--body);color:#222;cursor:pointer}
 .styler button[aria-pressed="true"]{background:#222;color:#fff}
-@media (max-width:760px){.styler{left:12px;right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px);justify-content:center}}
+@media (max-width:760px){.styler{position:static;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;border-radius:0;box-shadow:none;background:#fff;border-bottom:1px solid rgba(0,0,0,.08);padding:6px 8px}.styler button{min-height:44px;padding:0 12px}}
 
 .reveal{opacity:0;transform:translateY(20px);transition:opacity 700ms var(--ease),transform 700ms var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -182,14 +185,19 @@ html[data-style="cafe"] .bar{opacity:1;color:var(--soft)}
 html[data-style="cafe"] .sign h1{font-size:clamp(40px,7vw,104px);color:var(--brand-text,var(--brand))}
 html[data-style="cafe"] .sign h1 small{color:var(--soft)}
 html[data-style="cafe"] .below{padding-right:var(--m)}
-html[data-style="cafe"] .hero-pic{box-shadow:0 30px 60px -30px rgba(30,26,23,.35)}
-html[data-style="cafe"] .wall,html[data-style="cafe"] .slip{box-shadow:0 1px 0 rgba(30,26,23,.04),0 20px 40px -28px rgba(30,26,23,.25)}
+html[data-style="cafe"] .hero-pic{box-shadow:0 24px 48px -32px rgba(30,26,23,.4)}
+html[data-style="cafe"] body{background:radial-gradient(1100px 520px at 85% -120px,color-mix(in srgb,var(--brand) 12%,transparent),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--hi) 14%,var(--bg)) 0,var(--bg) 720px) no-repeat,var(--bg)}
+html[data-style="cafe"] .wall,html[data-style="cafe"] .slip{border:1px solid rgba(30,26,23,.07)}
+html[data-style="cafe"] .hours li:nth-child(odd),html[data-style="cafe"] .tips li{background:var(--paper)}
+html[data-style="cafe"] .hours{border:1px solid rgba(30,26,23,.07)}
 html[data-style="cafe"] .side{background:var(--brand);color:var(--brand-fg,#fff)}
 html[data-style="cafe"] .side p{color:inherit;opacity:.82}
 html[data-style="cafe"] .side .said{opacity:1}
-html[data-style="cafe"] .cat{display:inline-block;background:var(--tone);color:var(--ink);padding:4px 14px;border-radius:999px;font-size:16px}
+html[data-style="cafe"] .cat{font-size:15px;letter-spacing:.14em;color:var(--brand-text,var(--brand))}
 html[data-style="cafe"] .pick b{color:var(--ink)}
-html[data-style="cafe"] footer{background:var(--ink);color:#F1EEEA}
+html[data-style="cafe"] footer{background:color-mix(in srgb,var(--brand) 9%,var(--bg));color:var(--ink)}
+html[data-style="cafe"] footer .big{color:var(--brand-text,var(--brand))}
+html[data-style="cafe"] footer .credit{color:var(--soft)}
 html[data-style="cafe"] footer .big{font-size:clamp(40px,7vw,104px)}
 @media (max-width:860px){html[data-style="cafe"] .wall,html[data-style="cafe"] .slip{margin:0 12px;border-radius:var(--r)}}
 @media (max-width:760px){html[data-style="cafe"] .below{padding:0 12px}html[data-style="cafe"] .txt{padding-inline:6px}}
@@ -234,3 +242,123 @@ html[data-style="tea"] footer{background:var(--ink);color:var(--paper)}
 html[data-style="tea"] footer .big{color:var(--stamp-light,#E9B9A8)}
 @media (max-width:860px){html[data-style="tea"] .wall,html[data-style="tea"] .slip{margin:0 10px;border-radius:0}html[data-style="tea"] .side{border-left:0;border-bottom:3px solid var(--ink)}html[data-style="tea"] .slip .r{border-left:0;border-top:3px solid var(--ink)}}
 @media (max-width:760px){html[data-style="tea"] .hero-pic{margin:16px 10px 0}}
+
+/* ───────── 招牌風精修：招牌加一圈邊條、字像立體招牌字、價目表行距像牆上的牌 ───────── */
+html[data-style="sign"] .sign{box-shadow:inset 0 -6px 0 var(--hi),inset 0 -9px 0 var(--brand-d)}
+html[data-style="sign"] .sign h1{text-shadow:0 3px 0 var(--brand-d),0 6px 18px rgba(0,0,0,.18);padding-bottom:clamp(22px,2.6vw,38px)}
+html[data-style="sign"] footer{box-shadow:inset 0 6px 0 var(--hi),inset 0 9px 0 var(--brand-d)}
+html[data-style="sign"] footer .big{text-shadow:0 3px 0 var(--brand-d)}
+html[data-style="sign"] .cat{font:900 22px var(--head);letter-spacing:.06em}
+html[data-style="sign"] .row+.row{border-top:1px solid var(--tone)}
+html[data-style="sign"] .rows .row:nth-child(2){border-top:0}
+html[data-style="sign"] .hero-pic::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:var(--hi)}
+
+/* ───────── 茶行風精修：硬邊陰影像印刷品、分類條置中加寬字距、價目板雙線框 ───────── */
+html[data-style="tea"] .hero-pic{box-shadow:8px 8px 0 var(--ink)}
+html[data-style="tea"] .wall{border:6px double var(--ink)}
+html[data-style="tea"] .slip{border:6px double var(--ink);border-top:0}
+html[data-style="tea"] .cat{justify-content:center;letter-spacing:.3em;text-align:center}
+html[data-style="tea"] .cat::after{display:none}
+html[data-style="tea"] .cat::before,html[data-style="tea"] .cat small::before{content:none}
+html[data-style="tea"] .btn:not(.line){box-shadow:3px 3px 0 var(--stamp,#B3261E)}
+html[data-style="tea"] .btn:not(.line):active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--stamp,#B3261E)}
+html[data-style="tea"] .shead h2{display:flex;align-items:center;gap:14px}
+html[data-style="tea"] .shead h2::before{content:"";width:14px;height:14px;background:var(--stamp,#B3261E);transform:rotate(45deg);flex:none}
+@media (max-width:860px){html[data-style="tea"] .wall,html[data-style="tea"] .slip{border:3px solid var(--ink)}html[data-style="tea"] .slip{border-top:0}html[data-style="tea"] .hero-pic{box-shadow:5px 5px 0 var(--ink)}}
+
+/* ═════════ 2026-12-11 站長加選的兩種：手寫黑板、清新漸層 ═════════ */
+
+/* 手寫黑板風（淺色）：手寫字、手繪感的框和虛線，像店門口的手寫菜單板 */
+html[data-style="chalk"]{--bg:#EEF0E8;--paper:#F8F9F3;--tone:#E1E6D8;--ink:#26352B;--soft:#4C5B4F;--head:"LXGW WenKai TC","Noto Sans TC",sans-serif;--body:"LXGW WenKai TC","Noto Sans TC",sans-serif;--r:18px;--rb:12px;--wob:255px 18px 225px 18px/18px 225px 18px 255px}
+html[data-style="chalk"] :is(h1,h2,h3,.addr,footer .big){font-weight:700}
+html[data-style="chalk"] .sign{background:transparent;color:var(--ink);text-align:center}
+html[data-style="chalk"] .sign h1{justify-content:center;color:var(--brand-text,var(--brand));font-size:clamp(52px,10vw,150px);padding-bottom:.32em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='14'%3E%3Cpath d='M0 7 Q15 0 30 7 T60 7' fill='none' stroke='%2326352B' stroke-opacity='.55' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center bottom/60px 14px repeat-x}
+html[data-style="chalk"] .sign h1 small{color:var(--soft)}
+html[data-style="chalk"] .below{padding-right:var(--m);margin-top:24px}
+html[data-style="chalk"] .lead{font-size:clamp(26px,2.4vw,34px)}
+html[data-style="chalk"] .lead::after{content:" ✦";color:var(--hi);-webkit-text-stroke:1px var(--ink)}
+html[data-style="chalk"] .hero-pic{border:3px solid var(--ink);border-radius:var(--wob)}
+html[data-style="chalk"] .btn{border:2.5px solid var(--ink);border-radius:var(--wob);font-family:var(--head);font-size:20px}
+html[data-style="chalk"] .btn.line{border:0;border-radius:0}
+html[data-style="chalk"] .wall,html[data-style="chalk"] .slip{background:var(--paper);border:2.5px dashed rgba(38,53,43,.5);border-radius:26px}
+html[data-style="chalk"] .slip{margin-top:20px}
+html[data-style="chalk"] .cat{font:700 26px var(--head);color:var(--ink)}
+html[data-style="chalk"] .cat::before{content:"✿";color:var(--brand-text,var(--brand));font-size:.8em}
+html[data-style="chalk"] .cat::after{height:0;background:none;border-top:2px dashed currentColor;opacity:.35}
+html[data-style="chalk"] .pick{font-size:21px}
+html[data-style="chalk"] .pick[aria-pressed="true"]{background:color-mix(in srgb,var(--hi) 60%,#fff)}
+html[data-style="chalk"] .add{border:2px solid var(--ink);background:transparent;border-radius:50%}
+html[data-style="chalk"] .add.has{background:var(--ink);color:#fff}
+html[data-style="chalk"] .side{background:#2F4236;color:#EEF1E8;border-radius:22px;margin:12px}
+html[data-style="chalk"] .side figure{border-radius:16px 16px 0 0}
+html[data-style="chalk"] .hours{border:2.5px dashed rgba(38,53,43,.5)}
+html[data-style="chalk"] .tips li{border:2px dashed rgba(38,53,43,.4);background:transparent}
+html[data-style="chalk"] footer{background:var(--tone);color:var(--ink)}
+html[data-style="chalk"] footer .big{color:var(--brand-text,var(--brand))}
+@media (max-width:860px){html[data-style="chalk"] .wall,html[data-style="chalk"] .slip{margin:0 10px}}
+@media (max-width:760px){html[data-style="chalk"] .below{padding:0 12px}html[data-style="chalk"] .txt{padding-inline:6px}html[data-style="chalk"] .sign h1:has(small){align-items:center}}
+
+/* 清新漸層風：店家顏色的淡彩漸層、圓體字、大圓角、半透明毛玻璃 */
+html[data-style="fresh"]{--glow:var(--stamp,var(--brand));--head:"Huninn","Noto Sans TC",sans-serif;--r:30px;--rb:999px;--bg:#F7F6FA;--paper:rgba(255,255,255,.66);--tone:rgba(255,255,255,.75)}
+html[data-style="fresh"] body{background:var(--bg)}
+html[data-style="fresh"] body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70vw 60vh at 0% -5%,color-mix(in srgb,var(--hi) 70%,transparent),transparent 65%),radial-gradient(75vw 70vh at 100% 5%,color-mix(in srgb,var(--glow) 30%,transparent),transparent 65%),radial-gradient(70vw 60vh at 40% 110%,color-mix(in srgb,var(--glow) 20%,transparent),transparent 62%)}
+html[data-style="fresh"] :is(h1,h2,h3,.addr,footer .big){font-weight:400}
+html[data-style="fresh"] .sign{background:transparent;color:var(--ink)}
+html[data-style="fresh"] .sign h1{font-size:clamp(50px,9.4vw,144px);color:var(--brand-text,var(--brand))}
+html[data-style="fresh"] .sign h1 small{color:var(--soft)}
+html[data-style="fresh"] .below{padding-right:var(--m)}
+html[data-style="fresh"] .hero-pic{border-radius:44px;box-shadow:0 34px 70px -36px color-mix(in srgb,var(--glow) 70%,transparent)}
+html[data-style="fresh"] .tag{border-radius:999px;background:rgba(255,255,255,.75);color:var(--ink);backdrop-filter:blur(6px)}
+html[data-style="fresh"] .btn:not(.line){background:linear-gradient(135deg,var(--glow),color-mix(in srgb,var(--glow) 55%,var(--hi)));color:#fff;box-shadow:0 12px 26px -12px color-mix(in srgb,var(--brand) 80%,transparent)}
+html[data-style="fresh"] .btn.hi{background:linear-gradient(135deg,var(--hi),color-mix(in srgb,var(--hi) 70%,#fff));color:var(--ink)}
+html[data-style="fresh"] .wall,html[data-style="fresh"] .slip{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9)}
+html[data-style="fresh"] .slip .r{background:rgba(255,255,255,.5)}
+html[data-style="fresh"] .cat{font:400 22px var(--head)}
+html[data-style="fresh"] .cat::after{background:linear-gradient(90deg,currentColor,transparent);opacity:.35}
+html[data-style="fresh"] .pick[aria-pressed="true"]{background:color-mix(in srgb,var(--hi) 45%,#fff)}
+html[data-style="fresh"] .add{background:rgba(255,255,255,.9);border-radius:50%}
+html[data-style="fresh"] .side{background:linear-gradient(160deg,var(--glow),color-mix(in srgb,var(--glow) 72%,#000));color:#fff;border-radius:24px;margin:12px}
+html[data-style="fresh"] .side p{color:rgba(255,255,255,.85)}
+html[data-style="fresh"] .hours li:nth-child(odd),html[data-style="fresh"] .tips li{background:rgba(255,255,255,.6)}
+html[data-style="fresh"] footer{background:transparent;color:var(--ink)}
+html[data-style="fresh"] footer .big{color:var(--brand-text,var(--brand))}
+@media (max-width:860px){html[data-style="fresh"] .wall,html[data-style="fresh"] .slip{margin:0 12px;border-radius:var(--r)}}
+@media (max-width:760px){html[data-style="fresh"] .below{padding:0 12px}html[data-style="fresh"] .txt{padding-inline:6px}html[data-style="fresh"] .hero-pic{border-radius:32px}}
+
+
+/* ───────── 手寫、清新兩種的整頁精修 ───────── */
+/* 每種風格的「今天」那一行都要標出來（各風格改了單數行底色，這裡統一蓋回去） */
+html[data-style] .hours li.today{background:var(--hi);color:var(--ink);font-weight:700}
+
+/* 手寫：大標題下面一小段手畫波浪、清單和欄位也用手繪框、頁尾上緣一條波浪 */
+html[data-style="chalk"] .shead h2{padding-bottom:.35em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Cpath d='M0 6 Q10 0 20 6 T40 6' fill='none' stroke='%2326352B' stroke-opacity='.55' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/40px 12px repeat-x;display:inline-block}
+html[data-style="chalk"] .slip .r{background:var(--tone)}
+html[data-style="chalk"] .slip li:nth-child(odd){background:transparent}
+html[data-style="chalk"] .slip li+li{border-top:2px dashed rgba(38,53,43,.25)}
+html[data-style="chalk"] .slip .empty{border:2px dashed rgba(38,53,43,.3);border-radius:14px}
+html[data-style="chalk"] select{border:2.5px solid var(--ink);border-radius:var(--wob)}
+html[data-style="chalk"] .qty button{background:transparent;border:2px solid var(--ink);border-radius:50%}
+html[data-style="chalk"] .total b{font-family:var(--head)}
+html[data-style="chalk"] .hours li.today{background:color-mix(in srgb,var(--hi) 70%,#fff)}
+html[data-style="chalk"] .addr::after{content:" ➜";color:var(--brand-text,var(--brand));font-size:.7em}
+html[data-style="chalk"] footer{position:relative;padding-top:56px}
+html[data-style="chalk"] footer::before{content:"";position:absolute;left:0;right:0;top:-6px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='14'%3E%3Cpath d='M0 7 Q15 0 30 7 T60 7' fill='none' stroke='%2326352B' stroke-opacity='.4' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/60px 14px repeat-x}
+html[data-style="chalk"] .status{font-family:var(--head)}
+
+/* 清新：大標題用店家顏色漸層字、清單像一張張半透明卡、今天那一行用漸層 */
+html[data-style="fresh"] .shead h2,html[data-style="fresh"] .visit h3,html[data-style="fresh"] .slip h3{background:linear-gradient(100deg,var(--glow),color-mix(in srgb,var(--glow) 55%,var(--ink)));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-style="fresh"] .slip h3 span{-webkit-text-fill-color:var(--soft)}
+html[data-style="fresh"] .hours{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);padding:6px}
+html[data-style="fresh"] .hours li{border-radius:16px}
+html[data-style="fresh"] .hours li:nth-child(odd){background:transparent}
+html[data-style="fresh"] .hours li.today{background:linear-gradient(100deg,color-mix(in srgb,var(--hi) 85%,#fff),color-mix(in srgb,var(--glow) 18%,#fff))}
+html[data-style="fresh"] .tips li{border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html[data-style="fresh"] .slip li{border-radius:16px}
+html[data-style="fresh"] .slip li:nth-child(odd){background:rgba(255,255,255,.6)}
+html[data-style="fresh"] .slip .empty{background:rgba(255,255,255,.6)}
+html[data-style="fresh"] select{border-radius:999px;background:rgba(255,255,255,.85);padding:0 20px}
+html[data-style="fresh"] .qty button{border-radius:50%;background:rgba(255,255,255,.9)}
+html[data-style="fresh"] .pick{border-radius:999px}
+html[data-style="fresh"] .opts span{border-radius:999px}
+html[data-style="fresh"] .side figure{border-radius:18px 18px 0 0}
+html[data-style="fresh"] footer .big{background:linear-gradient(100deg,var(--glow),color-mix(in srgb,var(--hi) 60%,var(--glow)));-webkit-background-clip:text;background-clip:text;color:transparent}

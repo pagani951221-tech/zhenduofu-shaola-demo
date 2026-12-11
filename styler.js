@@ -1,7 +1,7 @@
 // 換風格按鈕（三個示範站共用）。目前風格記在網址 ?style=，傳連結給店家時會保留。
 // 預設風格寫在各站 <html data-style="..."> 上。
 {
-  const STYLES=[['sign','招牌'],['cafe','咖啡館'],['tea','茶行']];
+  const STYLES=[['sign','招牌'],['cafe','咖啡館'],['tea','茶行'],['chalk','手寫'],['fresh','清新']];
   const html=document.documentElement;
   const q=new URLSearchParams(location.search).get('style');
   if(STYLES.some(([k])=>k===q)) html.dataset.style=q;
@@ -14,5 +14,5 @@
     html.dataset.style=b.dataset.s;sync();
     const u=new URL(location.href);u.searchParams.set('style',b.dataset.s);history.replaceState(null,'',u);
   });
-  sync();document.body.append(box);
+  sync();document.body.prepend(box);
 }
