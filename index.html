@@ -103,8 +103,9 @@
 </footer>
 
 <div class="callbar">
-  <a class="btn" href="tel:0422603482">撥打電話</a>
-  <a class="btn hi" href="https://maps.app.goo.gl/tdvQNgQfdau8ug4D8" target="_blank" rel="noopener">導航</a>
+  <a class="btn" href="tel:0422603482">打電話</a>
+  <a class="btn hi" href="#order">外帶清單<span class="num" id="barCount" hidden></span></a>
+  <a class="btn ink" href="https://maps.app.goo.gl/tdvQNgQfdau8ug4D8" target="_blank" rel="noopener">導航</a>
 </div>
 
 <script src="menu.js"></script>
@@ -189,6 +190,7 @@ function render(){
   });
   document.getElementById('lines').innerHTML=lines.join('')||'<li class="empty">還沒選，按價目表菜名旁的 ＋ 加進來</li>';
   document.getElementById('count').textContent=n+' 份';
+  const bc=document.getElementById('barCount');if(bc){bc.hidden=!n;bc.textContent=n}
   document.getElementById('copy').disabled=n===0;
   animateTotal(sum);
 }
