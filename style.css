@@ -81,7 +81,12 @@ section{padding:clamp(64px,10vw,140px) 0 0}
 .add:active{transform:scale(.92)}
 .add.has{background:var(--brand);color:var(--brand-fg,#fff);font-size:16px}
 
-.side{background:var(--ink);color:#F1EEEA;display:flex;flex-direction:column;position:sticky;top:16px;align-self:start}
+.side{background:var(--ink);color:#F1EEEA;display:flex;flex-direction:column;position:sticky;top:84px;align-self:start}
+/* 取餐時間提示列：在價目表和外帶清單範圍內固定在頂端 */
+.when{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 var(--m) 12px;padding:8px 8px 8px 20px;background:var(--brand);color:var(--sign-fg);border-radius:var(--r);box-shadow:0 8px 24px -12px rgba(20,20,20,.45)}
+.when p{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:16px}
+.when b{font-size:20px}
+.when .btn{min-height:48px;padding:0 18px;flex:none}
 .side figure{aspect-ratio:1200/876;overflow:hidden;background:var(--brand);position:relative}
 .side figure.none{display:grid;place-items:center;color:var(--sign-fg);font:900 clamp(30px,3vw,44px)/1.3 var(--head);text-align:center;padding:24px}
 .side .cap{padding:24px clamp(20px,2.4vw,32px) 32px}
@@ -127,6 +132,7 @@ select{width:100%;min-height:52px;border:0;border-radius:var(--rb);background:va
 .fine a{color:var(--brand-text,var(--brand));font-weight:700}
 @media (max-width:860px){
   .wall,.slip{grid-template-columns:1fr;margin-left:0;margin-right:0;border-radius:0}
+  .when{margin:0 0 12px;border-radius:0;padding-left:16px}
   .side{order:-1;position:static}
   .rows{grid-template-columns:1fr}
 }

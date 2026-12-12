@@ -48,6 +48,10 @@
     <h2 id="menuTitle" class="reveal">價目表</h2>
     <p class="reveal d1">照店內牆上的價目表（2026 年 4 月）。點菜名看照片，按 ＋ 加進外帶清單。燒臘飯配菜固定，會附菜脯。</p>
   </div>
+  <div class="when" aria-live="polite">
+    <p><span>外帶取餐</span><b class="num" id="whenText">—</b></p>
+    <button class="btn hi" id="whenEdit" type="button">改時間</button>
+  </div>
   <div class="wall reveal d2">
     <div class="board" id="board"></div>
     <aside class="side" id="side" aria-live="polite"></aside>
@@ -218,6 +222,12 @@ console.assert(pickupOptions(new Date(2026,11,8,12,0))[0]==='今天 12:30','中�
 console.assert(pickupOptions(new Date(2026,11,7,9,0))[0]==='明天 11:00','週一應跳到明天');
 const pick=document.getElementById('pickup');
 pick.innerHTML=pickupOptions(now).map(t=>`<option>${t}</option>`).join('');
+const whenText=document.getElementById('whenText'),syncWhen=()=>whenText.textContent=pick.value;
+syncWhen();pick.addEventListener('change',syncWhen);
+document.getElementById('whenEdit').addEventListener('click',()=>{
+  pick.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});pick.focus({preventScroll:true});
+  try{pick.showPicker()}catch{} // 不支援的瀏覽器只捲過去
+});
 
 document.getElementById('copy').addEventListener('click',async()=>{
   const items=MENU.map((m,i)=>qty[i]?`${m.name} ${qty[i]} 份`:'').filter(Boolean).join('、');
