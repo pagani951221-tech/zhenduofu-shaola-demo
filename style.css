@@ -381,3 +381,191 @@ html[data-style="fresh"] .pick{border-radius:999px}
 html[data-style="fresh"] .opts span{border-radius:999px}
 html[data-style="fresh"] .side figure{border-radius:18px 18px 0 0}
 html[data-style="fresh"] footer .big{background:linear-gradient(100deg,var(--glow),color-mix(in srgb,var(--hi) 60%,var(--glow)));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+
+/* ═════════ 2026-12-12 五種風格精修 v2 ═════════
+   參考：Joe's Pizza、Russ & Daughters（招牌）、Blue Bottle、sweetgreen（咖啡館、清新）、一保堂 Ippodo（茶行）、Oatly（手寫）。
+   各站 index.html 的區塊（店家故事、團體／第一次來、常見問題、地圖）樣式在那裡；這裡用 html[data-style] 蓋過去，五站共用。 */
+
+/* 共用：區塊編號、常見問題兩欄、區塊標題說明字放大一點 */
+body{counter-reset:sec}
+.shead{counter-increment:sec}
+.shead::before{flex-basis:100%;order:-1;margin-bottom:-4px;font:700 14px/1.4 var(--body);letter-spacing:.2em;color:var(--brand-text,var(--brand))}
+html[data-style] .faq{max-width:none;grid-template-columns:1fr 1fr;align-items:start}
+@media (max-width:860px){html[data-style] .faq{grid-template-columns:1fr}}
+.shead p{font-size:16px;line-height:1.8}
+
+/* ───────── 招牌：像店門口的琺瑯招牌和價目牌 ───────── */
+html[data-style="sign"] .shead::before{content:"No." counter(sec,decimal-leading-zero)}
+html[data-style="sign"] .shead h2{background:var(--brand);color:var(--sign-fg);padding:.14em .55em .18em;border-radius:6px;box-shadow:0 5px 0 var(--brand-d),inset 0 0 0 3px var(--brand),inset 0 0 0 5px color-mix(in srgb,var(--sign-fg) 70%,transparent)}
+html[data-style="sign"] .cat{background:var(--brand);color:var(--sign-fg);padding:6px 14px;margin:26px -14px 8px;border-radius:4px;font-size:20px}
+html[data-style="sign"] .cat::after{display:none}
+html[data-style="sign"] .cat small{color:inherit;font-weight:500}
+html[data-style="sign"] .btn:not(.line){box-shadow:0 4px 0 var(--brand-d);transition:transform 100ms var(--ease-std),box-shadow 100ms var(--ease-std),background-color 150ms var(--ease-std)}
+html[data-style="sign"] .btn.hi{box-shadow:0 4px 0 color-mix(in srgb,var(--hi) 55%,#000)}
+html[data-style="sign"] .btn:not(.line):active{transform:translateY(3px);box-shadow:0 1px 0 var(--brand-d)}
+html[data-style="sign"] .lead{font-size:clamp(25px,2.4vw,34px)}
+html[data-style="sign"] .story .yr{justify-self:start;background:var(--brand);color:var(--sign-fg);padding:.18em .32em .26em;border-radius:22px;box-shadow:inset 0 0 0 8px var(--brand),inset 0 0 0 11px var(--sign-fg),0 8px 0 var(--brand-d)}
+html[data-style="sign"] .story .yr small{color:inherit}
+html[data-style="sign"] .story li{background:var(--paper);border-left:6px solid var(--brand);border-radius:6px}
+html[data-style="sign"] .group{box-shadow:inset 0 0 0 10px var(--ink),inset 0 0 0 12px var(--hi);border-radius:14px}
+html[data-style="sign"] .faq details{border-left:6px solid var(--brand);border-radius:6px}
+html[data-style="sign"] .faq summary::after{color:var(--brand-text,var(--brand))}
+html[data-style="sign"] .hours{border:3px solid var(--brand);border-radius:8px}
+html[data-style="sign"] .map{border:3px solid var(--brand);border-radius:8px}
+@media (max-width:760px){html[data-style="sign"] .shead h2{font-size:30px}html[data-style="sign"] .map{border-width:3px 0}}
+
+/* ───────── 咖啡館：大留白、小字編號、白卡柔影，深色區塊改成淺色 ───────── */
+html[data-style="cafe"] .shead::before{content:counter(sec,decimal-leading-zero) " ——";color:var(--soft)}
+html[data-style="cafe"] h2{font-size:clamp(36px,4.2vw,58px)}
+html[data-style="cafe"] .lead{font-size:clamp(25px,2.4vw,34px);line-height:1.45}
+html[data-style="cafe"] .below{grid-template-columns:4fr 7fr;align-items:center}
+html[data-style="cafe"] .hero-pic{border-radius:32px}
+html[data-style="cafe"] :is(.wall,.slip,.faq details,.story li,.hours,.tips li){border:0;box-shadow:0 1px 2px rgba(30,26,23,.05),0 18px 40px -24px rgba(30,26,23,.22)}
+html[data-style="cafe"] .cat{font:700 22px/1.3 var(--head);letter-spacing:.04em;color:var(--ink);margin-top:34px}
+html[data-style="cafe"] .cat::after{opacity:.12}
+html[data-style="cafe"] .story li{border-radius:20px;padding-left:72px}
+html[data-style="cafe"] .story li::before{background:transparent;color:var(--brand-text,var(--brand));border:1.5px solid currentColor;font-size:15px}
+html[data-style="cafe"] .story .yr{color:var(--brand-text,var(--brand))}
+html[data-style="cafe"] .group{background:color-mix(in srgb,var(--brand) 9%,var(--paper));color:var(--ink);border-radius:32px}
+html[data-style="cafe"] .group :is(h3,.price){color:var(--brand-text,var(--brand))}
+html[data-style="cafe"] .group :is(p,.price small){color:var(--ink)}
+html[data-style="cafe"] .group a:not(.btn){color:var(--brand-text,var(--brand))}
+html[data-style="cafe"] .faq details{border-radius:20px}
+html[data-style="cafe"] .faq summary::after{width:32px;height:32px;border-radius:50%;background:var(--tone);color:var(--ink);display:grid;place-items:center;font-size:22px;flex:none}
+html[data-style="cafe"] .map{border-radius:32px}
+html[data-style="cafe"] .last{border-radius:16px}
+@media (max-width:760px){html[data-style="cafe"] .below{grid-template-columns:1fr}html[data-style="cafe"] .hero-pic{border-radius:24px}html[data-style="cafe"] .group{border-radius:0;margin:0}html[data-style="cafe"] .map{border-radius:0}}
+
+/* ───────── 茶行：置中、一保堂那種細線和留白、標題前用「其一、其二」，問答加「問／答」章 ───────── */
+html[data-style="tea"] .sign{text-align:center}
+html[data-style="tea"] .shead{flex-direction:column;align-items:center;text-align:center;gap:10px}
+html[data-style="tea"] .shead::before{content:"其" counter(sec,cjk-decimal);font-family:var(--head);letter-spacing:.5em;padding-left:.5em;color:var(--stamp,#B3261E);margin:0}
+html[data-style="tea"] .shead h2{justify-content:center}
+html[data-style="tea"] .shead h2::after{content:"";width:14px;height:14px;background:var(--stamp,#B3261E);transform:rotate(45deg);flex:none}
+html[data-style="tea"] .shead p{max-width:36em}
+html[data-style="tea"] .story li{background:transparent;border:2px solid var(--ink);border-radius:0;box-shadow:5px 5px 0 var(--ink)}
+html[data-style="tea"] .story li::before{border-radius:0;background:var(--stamp,#B3261E);color:#FFF6E6}
+html[data-style="tea"] .story .yr{color:var(--stamp,#B3261E);text-shadow:4px 4px 0 var(--tone)}
+html[data-style="tea"] .group{background:var(--paper);color:var(--ink);border:6px double var(--ink);border-radius:0}
+html[data-style="tea"] .group :is(h3,.price){color:var(--stamp,#B3261E)}
+html[data-style="tea"] .group :is(p,.price small){color:var(--ink)}
+html[data-style="tea"] .group a:not(.btn){color:var(--stamp,#B3261E)}
+html[data-style="tea"] .faq{gap:0;border-top:3px double var(--ink)}
+html[data-style="tea"] .faq details{background:transparent;border-radius:0;border-bottom:1px dashed rgba(27,23,18,.4)}
+html[data-style="tea"] .faq summary{padding-left:0;font-family:var(--head);font-weight:900}
+html[data-style="tea"] .faq summary::before{content:"問";flex:none;width:30px;height:30px;display:grid;place-items:center;background:var(--stamp,#B3261E);color:#FFF6E6;font-size:16px;margin-right:-4px}
+html[data-style="tea"] .faq summary::after{color:var(--ink)}
+html[data-style="tea"] .faq details p{padding-left:42px;position:relative;color:var(--ink)}
+html[data-style="tea"] .faq details p::before{content:"答";position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border:1.5px solid var(--stamp,#B3261E);color:var(--stamp,#B3261E);font:900 16px/1 var(--head)}
+@media (min-width:861px){html[data-style="tea"] .faq{column-gap:48px}}
+html[data-style="tea"] .map{border:3px solid var(--ink);border-radius:0;box-shadow:8px 8px 0 var(--ink)}
+html[data-style="tea"] .last{border-radius:0}
+@media (max-width:760px){html[data-style="tea"] .map{margin:24px 10px 0;box-shadow:5px 5px 0 var(--ink)}html[data-style="tea"] .group{margin:0 10px}}
+
+/* ───────── 手寫：拍立得照片、便利貼、螢光筆標題、手畫的按鈕影子 ───────── */
+html[data-style="chalk"] .shead::before{content:"✎ " counter(sec,decimal-leading-zero);font-family:var(--head);font-size:17px;letter-spacing:.1em}
+html[data-style="chalk"] .shead h2{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--hi) 75%,transparent) 58% 92%,transparent 92%);padding:0 .15em}
+html[data-style="chalk"] .hero-pic{border:12px solid #fff;border-bottom-width:46px;border-radius:4px;transform:rotate(-1.6deg);box-shadow:0 18px 36px -18px rgba(38,53,43,.45)}
+html[data-style="chalk"] .hero-pic::before{content:"";position:absolute;z-index:2;top:-4px;left:50%;width:120px;height:30px;margin-left:-60px;background:color-mix(in srgb,var(--hi) 55%,transparent);transform:rotate(3deg)}
+html[data-style="chalk"] .hero-pic .tag{bottom:-36px;right:0;background:transparent;color:var(--soft);font-family:var(--head);font-size:15px}
+html[data-style="chalk"] .btn:not(.line){box-shadow:3px 4px 0 var(--ink)}
+html[data-style="chalk"] .btn:not(.line):active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--ink)}
+html[data-style="chalk"] .cat{display:inline-flex;background:linear-gradient(transparent 55%,color-mix(in srgb,var(--hi) 55%,transparent) 55%)}
+html[data-style="chalk"] .cat::after{display:none}
+html[data-style="chalk"] .story li{background:color-mix(in srgb,var(--hi) 28%,#fff);border-radius:3px;box-shadow:0 10px 20px -14px rgba(38,53,43,.5);transform:rotate(-.8deg)}
+html[data-style="chalk"] .story li:nth-child(even){transform:rotate(.9deg);background:color-mix(in srgb,var(--brand) 10%,#fff)}
+html[data-style="chalk"] .story li::before{border-radius:50%;background:transparent;border:2px solid var(--ink);font-family:var(--head)}
+html[data-style="chalk"] .story .yr{color:var(--brand-text,var(--brand));transform:rotate(-3deg);transform-origin:left}
+html[data-style="chalk"] .group{background:#2F4236;color:#EEF1E8;border-radius:26px;box-shadow:inset 0 0 0 10px #2F4236,inset 0 0 0 12px rgba(238,241,232,.35)}
+html[data-style="chalk"] .faq details{background:var(--paper);border:2px dashed rgba(38,53,43,.35);border-radius:16px}
+html[data-style="chalk"] .faq summary{font-family:var(--head);font-size:20px}
+html[data-style="chalk"] .faq summary::before{content:"Q.";color:var(--brand-text,var(--brand));margin-right:-8px}
+html[data-style="chalk"] .map{border:3px solid var(--ink);border-radius:var(--wob)}
+@media (max-width:760px){html[data-style="chalk"] .hero-pic{border-width:8px 8px 36px;transform:rotate(-1deg)}html[data-style="chalk"] .map{margin:24px 10px 0}html[data-style="chalk"] .group{margin:0 10px}}
+@media (prefers-reduced-motion:reduce){html[data-style="chalk"] .hero-pic img{animation:none}}
+
+/* ───────── 清新：sweetgreen 那種奶油底、玻璃卡、膠囊按鈕；按鈕改深色漸層（白字對比要夠） ───────── */
+html[data-style="fresh"] .shead::before{content:counter(sec,decimal-leading-zero);flex-basis:auto;display:inline-grid;place-items:center;min-width:44px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 16px -10px color-mix(in srgb,var(--glow) 60%,transparent);margin:0 100% 4px 0}
+html[data-style="fresh"] .btn:not(.line):not(.hi){background:linear-gradient(135deg,var(--brand),var(--brand-d))}
+html[data-style="fresh"] .lead{font-size:clamp(25px,2.4vw,34px)}
+html[data-style="fresh"] .cat{font-size:24px}
+html[data-style="fresh"] .story li{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);border-radius:24px;box-shadow:0 14px 30px -22px color-mix(in srgb,var(--glow) 70%,transparent)}
+html[data-style="fresh"] .story li::before{background:linear-gradient(135deg,var(--hi),color-mix(in srgb,var(--hi) 55%,#fff))}
+html[data-style="fresh"] .story .yr{background:linear-gradient(120deg,var(--brand),var(--brand-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-style="fresh"] .story .yr small{-webkit-text-fill-color:var(--ink)}
+html[data-style="fresh"] .group{background:linear-gradient(135deg,color-mix(in srgb,var(--hi) 38%,#fff),color-mix(in srgb,var(--glow) 14%,#fff));color:var(--ink);border:1px solid rgba(255,255,255,.95);border-radius:36px;box-shadow:0 30px 60px -40px color-mix(in srgb,var(--glow) 80%,transparent)}
+html[data-style="fresh"] .group :is(h3,.price){color:var(--brand-text,var(--brand))}
+html[data-style="fresh"] .group :is(p,.price small){color:var(--ink)}
+html[data-style="fresh"] .group a:not(.btn){color:var(--brand-text,var(--brand))}
+html[data-style="fresh"] .faq details{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);border-radius:24px}
+html[data-style="fresh"] .faq summary::after{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--hi),color-mix(in srgb,var(--hi) 55%,#fff));color:var(--ink);display:grid;place-items:center;flex:none;font-size:22px}
+html[data-style="fresh"] .map{border-radius:36px;border:6px solid rgba(255,255,255,.8)}
+html[data-style="fresh"] .last{border-radius:20px}
+@media (max-width:760px){html[data-style="fresh"] .map{margin:24px 12px 0;border-radius:28px}html[data-style="fresh"] .group{margin:0 12px;border-radius:28px}}
+
+/* 共用補強：淺色區塊裡的「第一次來」步驟和外框按鈕（毛剪）、常見問題文字靠左、營業狀態做成小牌子 */
+html:is([data-style="cafe"],[data-style="tea"],[data-style="fresh"]) .group .steps b{color:var(--brand-text,var(--brand))}
+html:is([data-style="cafe"],[data-style="tea"]) .group .btn.ol{color:var(--ink)}
+html[data-style="fresh"] .group .btn.ol{color:#fff}
+html[data-style="sign"] .sign h1 small{color:var(--sign-fg)}
+html[data-style] .faq summary{justify-content:flex-start}
+html[data-style] .faq summary::after{margin-left:auto}
+.status{display:inline-flex;padding:8px 18px 8px 14px;background:var(--paper);border-radius:var(--rb);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.dot.open{box-shadow:0 0 0 0 color-mix(in srgb,var(--open) 55%,transparent);animation:ping 2.4s var(--ease-std) infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.dot.open{animation:none}}
+html[data-style="sign"] .status{background:var(--ink);color:#F1EEEA;border-radius:6px}
+html[data-style="sign"] .wall{box-shadow:inset 0 0 0 3px var(--brand)}
+html[data-style="sign"] .pick{font-size:clamp(18px,1.4vw,21px)}
+html[data-style="tea"] .hero-pic{border:10px solid var(--paper);box-shadow:0 0 0 2px var(--ink),10px 10px 0 2px var(--ink)}
+html[data-style="tea"] .status{border-radius:0;box-shadow:0 0 0 2px var(--ink)}
+html[data-style="chalk"] .status{border:2px dashed rgba(38,53,43,.45);box-shadow:none;border-radius:999px}
+html[data-style="fresh"] .status{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.95)}
+html[data-style="cafe"] .pick{min-height:60px}
+html[data-style="cafe"] .row+.row{border-top:1px solid rgba(30,26,23,.06)}
+html[data-style="cafe"] .rows .row:nth-child(2){border-top:0}
+@media (max-width:760px){html[data-style="tea"] .hero-pic{border-width:6px;box-shadow:0 0 0 2px var(--ink),6px 6px 0 2px var(--ink)}}
+
+/* 第二輪：咖啡館＝拱窗照片、留白、雜誌式價目表；清新＝玻璃框照片、光暈、膠囊分類 */
+html[data-style="cafe"] .sign{border-bottom:1px solid rgba(30,26,23,.1)}
+html[data-style="cafe"] .below{grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,96px);padding-top:clamp(24px,4vw,56px);position:relative;isolation:isolate}
+html[data-style="cafe"] .below::before{content:"";position:absolute;z-index:-1;right:calc(var(--m) - 4vw);top:10%;width:min(46vw,640px);aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--brand) 9%,transparent)}
+html[data-style="cafe"] .hero-pic{aspect-ratio:4/5;max-height:720px;border-radius:999px 999px 32px 32px;box-shadow:0 40px 80px -48px rgba(30,26,23,.55)}
+html[data-style="cafe"] .lead{font-size:clamp(28px,3vw,44px);line-height:1.4;letter-spacing:.01em}
+html[data-style="cafe"] .sub{font-size:18px;line-height:1.9}
+html[data-style="cafe"] .when{border-radius:999px;padding-left:28px;box-shadow:0 18px 36px -24px rgba(30,26,23,.5)}
+html[data-style="cafe"] .wall{border-radius:36px;background:var(--paper)}
+html[data-style="cafe"] .board{padding:20px clamp(24px,3.6vw,56px) 48px}
+html[data-style="cafe"] .cat{font-size:clamp(24px,2vw,30px);margin-top:44px;padding-bottom:10px;border-bottom:1px solid rgba(30,26,23,.12)}
+html[data-style="cafe"] .cat::after{display:none}
+html[data-style="cafe"] .cat small{font-size:14px;letter-spacing:.06em}
+html[data-style="cafe"] .add{border-radius:50%;background:color-mix(in srgb,var(--brand) 10%,var(--paper));color:var(--brand-text,var(--brand))}
+html[data-style="cafe"] .add.has{background:var(--brand);color:var(--brand-fg,#fff)}
+html[data-style="cafe"] .pick[aria-pressed="true"]{background:color-mix(in srgb,var(--hi) 40%,var(--paper))}
+html[data-style="cafe"] .pick .nm img{border-radius:12px}
+html[data-style="cafe"] .side{margin:14px;border-radius:26px;overflow:hidden;top:96px}
+@media (hover:hover){html[data-style="cafe"] .add:hover{background:color-mix(in srgb,var(--brand) 18%,var(--paper))}}
+@media (max-width:760px){html[data-style="cafe"] .below{grid-template-columns:1fr;gap:0;padding-top:0}html[data-style="cafe"] .below::before{display:none}html[data-style="cafe"] .hero-pic{aspect-ratio:1200/876;border-radius:24px}html[data-style="cafe"] .when{margin:0 12px 12px}html[data-style="cafe"] .side{margin:8px}html[data-style="cafe"] .wall{border-radius:28px}}
+
+html[data-style="fresh"] .sign h1{background:linear-gradient(110deg,var(--brand),var(--brand-d));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-style="fresh"] .sign h1 small{-webkit-text-fill-color:var(--soft)}
+html[data-style="fresh"] .below{gap:clamp(28px,5vw,80px);padding-top:clamp(16px,3vw,40px);position:relative;isolation:isolate}
+html[data-style="fresh"] .below::before{content:"";position:absolute;z-index:-1;right:2%;top:-6%;width:min(52vw,720px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--hi) 75%,transparent),color-mix(in srgb,var(--glow) 22%,transparent) 55%,transparent 70%);filter:blur(10px)}
+html[data-style="fresh"] .hero-pic{border-radius:48px;outline:12px solid rgba(255,255,255,.6);outline-offset:0;transform:rotate(1.2deg)}
+html[data-style="fresh"] .hero-pic img{border-radius:inherit}
+html[data-style="fresh"] .lead{font-weight:400;font-family:var(--head);font-size:clamp(28px,2.9vw,42px);line-height:1.4}
+html[data-style="fresh"] .status{margin-top:32px}
+html[data-style="fresh"] .when{border-radius:999px;padding-left:24px;background:linear-gradient(110deg,var(--brand),var(--brand-d));color:#fff;box-shadow:0 16px 34px -18px color-mix(in srgb,var(--brand) 80%,transparent)}
+html[data-style="fresh"] .when .btn{background:rgba(255,255,255,.92);color:var(--ink);box-shadow:none}
+html[data-style="fresh"] .wall{border-radius:40px}
+html[data-style="fresh"] .board{padding:16px clamp(22px,3.4vw,52px) 44px}
+html[data-style="fresh"] .cat{display:inline-flex;margin:36px 0 12px;padding:8px 20px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,1);box-shadow:0 8px 20px -14px color-mix(in srgb,var(--glow) 80%,transparent);color:var(--brand-text,var(--brand))}
+html[data-style="fresh"] .cat::after{display:none}
+html[data-style="fresh"] .cat small{-webkit-text-fill-color:var(--soft)}
+html[data-style="fresh"] .add{background:linear-gradient(135deg,var(--hi),color-mix(in srgb,var(--hi) 55%,#fff));box-shadow:0 6px 14px -8px color-mix(in srgb,var(--hi) 90%,#000)}
+html[data-style="fresh"] .add.has{background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff}
+html[data-style="fresh"] .pick .nm img{border-radius:14px}
+html[data-style="fresh"] .side{top:96px}
+@media (hover:hover){html[data-style="fresh"] .pick:hover{background:rgba(255,255,255,.7)}}
+@media (max-width:760px){html[data-style="fresh"] .below{gap:0;padding-top:0}html[data-style="fresh"] .below::before{width:100%;right:0;top:-4%;filter:none}html[data-style="fresh"] .hero-pic{outline-width:8px;transform:none;margin:8px 12px 0;border-radius:32px}html[data-style="fresh"] .when{margin:0 12px 12px}html[data-style="fresh"] .wall{border-radius:30px}}
