@@ -16,5 +16,7 @@ const MENU=[
   {id:'curry',name:'咖哩雞飯',price:70,cat:'大碗公',desc:'大碗公咖哩雞蓋飯，含滷蛋，不含配菜。'},
   {id:'chop',name:'排骨飯',price:70,cat:'大碗公',desc:'大碗公排骨蓋飯，含滷蛋，不含配菜。'},
   {id:'fish',name:'豆瓣魚飯',price:70,cat:'大碗公',desc:'大碗公豆瓣魚蓋飯，含滷蛋，不含配菜。'},
-  {id:'veg',name:'精緻團膳便當',price:75,cat:'便當',desc:'植物肉叉燒、香腸。'}
+  {id:'veg',name:'精緻團膳便當',price:75,cat:'便當',desc:'植物肉叉燒、香腸。'},
+  {id:'duck4',name:'烤鴨 1/4 隻',price:250,cat:'烤鴨單買',desc:'單買烤鴨，不附飯，適合加菜或全家分著吃。'},
+  {id:'duck2',name:'烤鴨半隻',price:450,cat:'烤鴨單買',desc:'單買烤鴨，不附飯，三四個人一起吃剛好。'}
 ];
