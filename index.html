@@ -8,6 +8,17 @@
 <title>珍多福燒臘快餐｜台中南區復興路</title>
 <meta name="claude:search" content="A one-page website for a Hong Kong style roast meat shop in Taichung: a red signboard header with the shop name in yellow, the in-store price board where tapping a dish shows its photo, a takeaway pre-order list with pickup times and a copy button, and opening hours. Light warm colours, red and yellow from the shop sign. Also: restaurant landing page, small business site, 燒臘店網站, 便當店, 價目表.">
 <meta name="description" content="珍多福燒臘快餐，台中市南區復興路二段129-1號。脆皮燒肉、油雞、烤鴨、臘腸，內用附湯與飲料。週二至週日 11:00–13:30、16:30–19:30。">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="珍多福燒臘快餐｜台中南區復興路">
+<meta property="og:description" content="叉燒、油雞、烤鴨、燒肉現切鋪滿一盒，70 元起。週一公休，外帶先打電話。">
+<meta property="og:image" content="https://pagani951221-tech.github.io/zhenduofu-shaola-demo/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://pagani951221-tech.github.io/zhenduofu-shaola-demo/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="theme-color" content="#A3231A">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Restaurant", "name": "珍多福燒臘快餐", "image": "https://pagani951221-tech.github.io/zhenduofu-shaola-demo/img/og.jpg", "url": "https://pagani951221-tech.github.io/zhenduofu-shaola-demo/", "telephone": "+886-4-2260-3482", "servesCuisine": ["燒臘", "港式", "便當"], "priceRange": "$70–$135", "menu": "https://pagani951221-tech.github.io/zhenduofu-shaola-demo/#menu", "address": {"@type": "PostalAddress", "streetAddress": "復興路二段129-1號", "addressLocality": "南區", "addressRegion": "臺中市", "addressCountry": "TW"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "13:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:30", "closes": "19:30"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "外帶要怎麼訂？", "acceptedAnswer": {"@type": "Answer", "text": "打電話 04-2260-3482 跟店家說要什麼、幾點拿，到店直接取。網站的外帶清單可以先選好，按「複製點餐內容」，打電話時照著念就好。"}}, {"@type": "Question", "name": "有外送嗎？", "acceptedAnswer": {"@type": "Answer", "text": "店家沒有自己外送，可以用 foodpanda 點「珍多福燒臘快餐」。外送價和店內價不同。"}}, {"@type": "Question", "name": "內用有附什麼？", "acceptedAnswer": {"@type": "Answer", "text": "內用附湯和飲料，湯自己舀。燒臘飯配菜固定，會附菜脯。"}}, {"@type": "Question", "name": "哪天公休？", "acceptedAnswer": {"@type": "Answer", "text": "每週一公休。週二到週日 11:00–13:30、16:30–19:30。"}}, {"@type": "Question", "name": "烤鴨可以單買嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。1/4 隻 $250、半隻 $450，不附飯。"}}, {"@type": "Question", "name": "有素食的選擇嗎？", "acceptedAnswer": {"@type": "Answer", "text": "精緻團膳便當是植物肉叉燒，是否全素、能不能做五辛素，請先打電話問店家。"}}, {"@type": "Question", "name": "停車方便嗎？", "acceptedAnswer": {"@type": "Answer", "text": "機車可以在門口臨停；開車比較不好停。"}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
@@ -30,6 +41,33 @@
 @media (max-width:820px){.bar{gap:12px;font-size:14px}.bar>span{flex:1;min-width:0}}
 .last{margin-top:12px;padding:12px 14px;background:var(--ink);color:#F1EEEA;border-radius:var(--r);display:flex;justify-content:space-between;gap:12px;font-weight:700}
 .last b{color:var(--hi)}
+/* 店家故事 */
+.story{display:grid;grid-template-columns:5fr 7fr;gap:var(--m);margin:0 var(--m);align-items:center}
+.story .yr{font:900 clamp(96px,16vw,220px)/.9 var(--head);color:var(--brand)}
+.story .yr small{display:block;font:700 clamp(20px,2vw,28px)/1.3 var(--body);color:var(--ink);margin-top:12px}
+.story ol{list-style:none;display:grid;gap:12px;counter-reset:s}
+.story li{background:var(--paper);padding:18px 20px 18px 64px;border-radius:var(--r);position:relative;counter-increment:s}
+.story li::before{content:counter(s);position:absolute;left:20px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--hi);color:var(--ink);font-weight:700;display:grid;place-items:center}
+.story li b{display:block;font-size:19px}
+/* 團體訂餐 */
+.group{margin:0 var(--m);background:var(--ink);color:#F1EEEA;border-radius:var(--r);padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:center}
+.group h3{font-size:clamp(26px,3vw,40px);color:var(--hi)}
+.group p{margin-top:10px;max-width:34em}
+.group .price{font:900 clamp(40px,5vw,64px)/1 var(--head);color:var(--hi)}
+.group .price small{display:block;font:500 16px var(--body);color:#F1EEEA;margin-top:8px}
+.group .btn{margin-top:20px}
+/* 常見問題 */
+.faq{margin:0 var(--m);display:grid;gap:8px;max-width:860px}
+.faq details{background:var(--paper);border-radius:var(--r)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:0 20px;font-weight:700;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;color:var(--brand);transition:transform 200ms var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 20px 18px;color:var(--soft)}
+/* 地圖 */
+.map{margin:28px var(--m) 0;border-radius:var(--r);overflow:hidden;background:var(--tone)}
+.map iframe{display:block;width:100%;height:clamp(280px,36vw,420px);border:0}
+@media (max-width:760px){.story,.group{grid-template-columns:1fr}.map{margin:24px 0 0;border-radius:0}.faq{margin:0 var(--m)}}
 /* 開頁動畫：便當一層一層裝起來，每次開瀏覽器只播一次 */
 .intro{position:fixed;inset:0;z-index:100;background:var(--brand);color:var(--sign-fg);display:grid;place-content:center;justify-items:center;gap:18px;cursor:pointer;transition:opacity 400ms var(--ease-std)}
 .intro.out{opacity:0;pointer-events:none}
@@ -69,7 +107,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <header class="sign" id="top">
   <div class="bar">
     <span>台中南區・復興路二段 129-1 號</span>
-    <nav aria-label="主選單"><a href="#menu">價目表</a><a href="#visit">時間地點</a><a href="tel:0422603482">04-2260-3482</a></nav>
+    <nav aria-label="主選單"><a href="#menu">價目表</a><a href="#group">團體訂餐</a><a href="#faq">常見問題</a><a href="#visit">時間地點</a><a href="tel:0422603482">04-2260-3482</a></nav>
     <a class="btn hi order-btn" href="#order">外帶點餐<span class="num cnt" hidden></span></a>
   </div>
   <h1 class="rise">珍多福燒臘快餐</h1>
@@ -120,6 +158,42 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
   </div>
 </section>
 
+<section id="story" aria-labelledby="storyTitle">
+  <div class="shead in-m"><h2 id="storyTitle" class="reveal">從逢甲到南區</h2></div>
+  <div class="story">
+    <p class="yr reveal d1">30<small>年老店，現切燒臘</small></p>
+    <ol class="reveal d2">
+      <li><b>在逢甲做了 30 年</b>原本開在逢甲，賣的一樣是燒臘飯。</li>
+      <li><b>現在搬到南區復興路</b>門口是紅底黃字招牌「珍多福燒臘快餐店」。</li>
+      <li><b>燒臘現切、鋪滿一盒</b>叉燒、油雞、烤鴨、燒肉，70 元起。內用附湯和飲料，湯自己舀。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="group" aria-labelledby="groupTitle">
+  <div class="group reveal">
+    <div>
+      <h3 id="groupTitle">公司、活動要訂便當？</h3>
+      <p>精緻團膳便當是植物肉叉燒和香腸，也可以照價目表訂燒臘飯。份數多請提前打電話，跟店家確認份數、取餐時間和能不能幫忙分裝。</p>
+      <a class="btn hi" href="tel:0422603482">打電話訂團體便當</a>
+    </div>
+    <p class="price num">$75<small>精緻團膳便當・每個</small></p>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faqTitle">
+  <div class="shead in-m"><h2 id="faqTitle" class="reveal">常見問題</h2></div>
+  <div class="faq reveal d1">
+      <details><summary>外帶要怎麼訂？</summary><p>打電話 04-2260-3482 跟店家說要什麼、幾點拿，到店直接取。網站的外帶清單可以先選好，按「複製點餐內容」，打電話時照著念就好。</p></details>
+      <details><summary>有外送嗎？</summary><p>店家沒有自己外送，可以用 foodpanda 點「珍多福燒臘快餐」。外送價和店內價不同。</p></details>
+      <details><summary>內用有附什麼？</summary><p>內用附湯和飲料，湯自己舀。燒臘飯配菜固定，會附菜脯。</p></details>
+      <details><summary>哪天公休？</summary><p>每週一公休。週二到週日 11:00–13:30、16:30–19:30。</p></details>
+      <details><summary>烤鴨可以單買嗎？</summary><p>可以。1/4 隻 $250、半隻 $450，不附飯。</p></details>
+      <details><summary>有素食的選擇嗎？</summary><p>精緻團膳便當是植物肉叉燒，是否全素、能不能做五辛素，請先打電話問店家。</p></details>
+      <details><summary>停車方便嗎？</summary><p>機車可以在門口臨停；開車比較不好停。</p></details>
+  </div>
+</section>
+
 <section id="visit" aria-labelledby="visitTitle">
   <div class="shead in-m"><h2 id="visitTitle" class="reveal">時間地點</h2></div>
   <div class="visit">
@@ -142,6 +216,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
       </div>
     </div>
   </div>
+  <div class="map reveal"><iframe src="https://www.google.com/maps?q=%E7%8F%8D%E5%A4%9A%E7%A6%8F%E7%87%92%E8%87%98%E5%BF%AB%E9%A4%90%20%E8%87%BA%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E5%BE%A9%E8%88%88%E8%B7%AF%E4%BA%8C%E6%AE%B5129-1%E8%99%9F&output=embed" title="珍多福燒臘快餐在 Google 地圖上的位置" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </section>
 </main>
 
