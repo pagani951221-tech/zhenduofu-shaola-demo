@@ -545,7 +545,7 @@ html[data-style="cafe"] .add.has{background:var(--brand);color:var(--brand-fg,#f
 html[data-style="cafe"] .pick[aria-pressed="true"]{background:color-mix(in srgb,var(--hi) 40%,var(--paper))}
 html[data-style="cafe"] .pick .nm img{border-radius:12px}
 html[data-style="cafe"] .side{margin:14px;border-radius:26px;overflow:hidden;top:96px}
-@media (hover:hover){html[data-style="cafe"] .add:hover{background:color-mix(in srgb,var(--brand) 18%,var(--paper))}}
+@media (hover:hover){html[data-style="cafe"] .add:not(.has):hover{background:color-mix(in srgb,var(--brand) 18%,var(--paper))}}
 @media (max-width:760px){html[data-style="cafe"] .below{grid-template-columns:1fr;gap:0;padding-top:0}html[data-style="cafe"] .below::before{display:none}html[data-style="cafe"] .hero-pic{aspect-ratio:1200/876;border-radius:24px}html[data-style="cafe"] .when{margin:0 12px 12px}html[data-style="cafe"] .side{margin:8px}html[data-style="cafe"] .wall{border-radius:28px}}
 
 html[data-style="fresh"] .sign h1{background:linear-gradient(110deg,var(--brand),var(--brand-d));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -569,3 +569,20 @@ html[data-style="fresh"] .pick .nm img{border-radius:14px}
 html[data-style="fresh"] .side{top:96px}
 @media (hover:hover){html[data-style="fresh"] .pick:hover{background:rgba(255,255,255,.7)}}
 @media (max-width:760px){html[data-style="fresh"] .below{gap:0;padding-top:0}html[data-style="fresh"] .below::before{width:100%;right:0;top:-4%;filter:none}html[data-style="fresh"] .hero-pic{outline-width:8px;transform:none;margin:8px 12px 0;border-radius:32px}html[data-style="fresh"] .when{margin:0 12px 12px}html[data-style="fresh"] .wall{border-radius:30px}}
+
+/* 2026-12-14 檢查後修正（五站共用） */
+#order{scroll-margin-top:60px} /* 跳到清單時標題不被置頂的時間列蓋住 */
+.lead{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance} /* 標語不再掉一兩個字到下一行 */
+.cat{white-space:nowrap}.cat small{white-space:normal}
+.side h3 .num{flex:none} /* 價格的「起」字不被擠出卡片 */
+.qty button{flex:none} /* 加減鈕維持 44px */
+.toast{color:#256B44}
+html[data-style="tea"] .toast{color:#1F5E3A}
+html[data-style="tea"] .pick[aria-pressed="true"] b{color:var(--ink)}
+html[data-style="tea"] .story .yr small{text-shadow:none}
+html[data-style="fresh"] .opts legend{color:#fff}
+@media (max-width:860px){
+  .rows>.side{order:0;margin-top:8px;margin-bottom:16px;scroll-margin:76px 0 88px} /* 手機：說明卡開在點的那一列下面 */
+  .side figure.none{display:none}
+  .row{scroll-margin-top:76px}
+}
