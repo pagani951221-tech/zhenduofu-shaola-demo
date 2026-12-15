@@ -586,3 +586,49 @@ html[data-style="fresh"] .opts legend{color:#fff}
   .side figure.none{display:none}
   .row{scroll-margin-top:76px}
 }
+
+/* ===== 下半頁「店裡的牆」（2026-12-16 站長從三個方向選了 A；預覽在 heipi-singing/preview-playbook/demos/）：
+   故事是一條路線、團體訂購寫在白板上、常見問題是貼在牆上的顧客須知，全部攤開。五種風格共用 ===== */
+html[data-style] .shead::before{content:none;display:none}
+/* 故事：路線 */
+html[data-style] .story{display:block}
+.route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;margin:8px 0 30px}
+.route p{margin:0}
+.route b{display:block;font:900 clamp(26px,3.4vw,40px)/1.1 var(--head);color:var(--brand-text,var(--brand))}
+.route i{display:block;font-style:normal;font-size:16px;color:var(--soft);margin-top:6px}
+.route p:last-child{text-align:right}
+.route .line{position:relative;height:4px;background:repeating-linear-gradient(90deg,var(--brand) 0 14px,transparent 14px 24px)}
+.route .line::before{content:"";position:absolute;right:-4px;top:-7px;border:9px solid transparent;border-left:14px solid var(--brand);border-right:0}
+.route .line span{position:absolute;left:50%;top:-2.4em;transform:translateX(-50%);white-space:nowrap;font:900 20px/1 var(--head);color:var(--ink);background:var(--hi);padding:6px 12px}
+.story ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px}
+html[data-style] .story li{background:none;border:0;border-top:3px solid var(--ink);border-radius:0;box-shadow:none;padding:14px 0 0;font-size:18px}
+html[data-style] .story li::before{content:none;display:none}
+.story li b{display:block;font-size:21px;margin-bottom:6px}
+/* 團體訂購：白板 */
+html[data-style] .group{background:#fdfdfb;color:#1f3a68;border:0;border-radius:6px;box-shadow:inset 0 0 0 12px #c9ccd1,inset 0 0 0 14px #9ea3aa,0 16px 30px -22px rgba(0,0,0,.5);position:relative;padding:46px 52px;font-family:'LXGW WenKai TC',var(--body)}
+html[data-style] .group::before,html[data-style] .group::after{content:"";position:absolute;top:22px;width:16px;height:16px;border-radius:50%;background:#c0392b;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+html[data-style] .group::before{left:30px}
+html[data-style] .group::after{right:30px;background:#2c63b8}
+html[data-style] .group h3{color:#b0261c;font:700 clamp(28px,3.4vw,40px)/1.25 'LXGW WenKai TC',var(--head);text-decoration:underline wavy rgba(176,38,28,.45) 2px;text-underline-offset:8px}
+html[data-style] .group p{color:#1f3a68;font-size:20px}
+html[data-style] .group .price{color:#b0261c;font-family:'LXGW WenKai TC',var(--head);transform:rotate(-4deg)}
+html[data-style] .group .price small{color:#1f3a68}
+html[data-style] .group .btn{font-family:var(--body)}
+/* 常見問題：顧客須知，全部攤開 */
+html[data-style] .faq{display:grid;grid-template-columns:1fr 1fr;gap:4px 48px;background:#fffdf6;padding:46px 48px 34px;position:relative;margin-top:30px;border-top:10px solid var(--brand);border-radius:0;box-shadow:0 18px 30px -24px rgba(0,0,0,.45);color:#2a2522}
+html[data-style] .faq::before{content:"顧客須知";position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:var(--hi);color:var(--ink);font:900 20px/1 var(--head);padding:10px 26px;letter-spacing:.3em;white-space:nowrap}
+.faq .qa{border-bottom:1px dashed #cdbfae;padding:14px 0}
+.faq .qa h3{font-size:19px;line-height:1.4;font-weight:700;font-family:var(--body);color:#2a2522}
+.faq .qa p{font-size:18px;margin-top:6px;color:#4d453f}
+/* 地址下的重點：一般條列 */
+html[data-style] .tips{gap:0}
+html[data-style] .tips li{background:none;border:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:8px 0 8px 1.1em;position:relative;font-size:18px}
+html[data-style] .tips li::before{content:"";position:absolute;left:0;top:1.05em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+@media (max-width:760px){
+  .route{grid-template-columns:1fr;gap:12px}
+  .route p:last-child{text-align:left}
+  .route .line{margin:40px 0 8px}
+  .story ol{grid-template-columns:1fr;gap:22px}
+  html[data-style] .group{padding:46px 24px 30px}
+  html[data-style] .faq{grid-template-columns:1fr;padding:44px 22px 24px}
+}

@@ -21,7 +21,7 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Restaurant", "name": "珍多福燒臘快餐", "image": "https://pagani951221-tech.github.io/zhenduofu-shaola-demo/img/og.jpg", "url": "https://pagani951221-tech.github.io/zhenduofu-shaola-demo/", "telephone": "+886-4-2260-3482", "servesCuisine": ["燒臘", "港式", "便當"], "priceRange": "$70–$135", "menu": "https://pagani951221-tech.github.io/zhenduofu-shaola-demo/#menu", "address": {"@type": "PostalAddress", "streetAddress": "復興路二段129-1號", "addressLocality": "南區", "addressRegion": "臺中市", "addressCountry": "TW"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "13:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:30", "closes": "19:30"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "外帶要怎麼訂？", "acceptedAnswer": {"@type": "Answer", "text": "打電話 04-2260-3482 跟店家說要什麼、幾點拿，到店直接取。網站的外帶清單可以先選好，按「複製點餐內容」，打電話時照著念就好。"}}, {"@type": "Question", "name": "有外送嗎？", "acceptedAnswer": {"@type": "Answer", "text": "店家沒有自己外送，可以用 foodpanda 點「珍多福燒臘快餐」。外送價和店內價不同。"}}, {"@type": "Question", "name": "內用有附什麼？", "acceptedAnswer": {"@type": "Answer", "text": "內用附湯和飲料，湯自己舀。燒臘飯配菜固定，會附菜脯。"}}, {"@type": "Question", "name": "哪天公休？", "acceptedAnswer": {"@type": "Answer", "text": "每週一公休。週二到週日 11:00–13:30、16:30–19:30。"}}, {"@type": "Question", "name": "烤鴨可以單買嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。1/4 隻 $250、半隻 $450，不附飯。"}}, {"@type": "Question", "name": "有素食的選擇嗎？", "acceptedAnswer": {"@type": "Answer", "text": "精緻團膳便當是植物肉叉燒，是否全素、能不能做五辛素，請先打電話問店家。"}}, {"@type": "Question", "name": "停車方便嗎？", "acceptedAnswer": {"@type": "Answer", "text": "機車可以在門口臨停；開車比較不好停。"}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&family=LXGW+WenKai+TC:wght@700&display=swap" rel="stylesheet">
 <style>
 /* 珍多福的店家顏色：招牌紅、招牌黃（憑店家說明「紅底黃字招牌」取色）。風格在 style.css
    照片全部取自店家自己的 foodpanda 菜單（同一套拍攝） */
@@ -104,9 +104,6 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
   el.addEventListener('click',()=>{clearTimeout(end);done()});
 }}
 </script>
-<div class="ticker" role="region" aria-label="店家公告"><div class="tk">
-  <span>週一公休</span><span>外帶先打電話，到店直接拿</span><span>烤鴨可以單買：1/4 隻 $250、半隻 $450</span><span>內用附湯和飲料，湯自己舀</span><span>取餐時間可選到 <b data-last></b></span>
-</div></div>
 
 <header class="sign" id="top">
   <div class="bar">
@@ -166,7 +163,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <section id="story" aria-labelledby="storyTitle">
   <div class="shead in-m"><h2 id="storyTitle" class="reveal">從逢甲到南區</h2></div>
   <div class="story">
-    <p class="yr reveal d1">30<small>年老店，現切燒臘</small></p>
+    <div class="route reveal d1"><p><b>逢甲</b><i>原本的店，做了 30 年</i></p><span class="line" aria-hidden="true"><span>30 年</span></span><p><b>南區復興路</b><i>現在的店，紅底黃字招牌</i></p></div>
     <ol class="reveal d2">
       <li><b>在逢甲做了 30 年</b>原本開在逢甲，賣的一樣是燒臘飯。</li>
       <li><b>現在搬到南區復興路</b>門口是紅底黃字招牌「珍多福燒臘快餐店」。</li>
@@ -189,13 +186,13 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <section id="faq" aria-labelledby="faqTitle">
   <div class="shead in-m"><h2 id="faqTitle" class="reveal">常見問題</h2></div>
   <div class="faq reveal d1">
-      <details><summary>外帶要怎麼訂？</summary><p>打電話 04-2260-3482 跟店家說要什麼、幾點拿，到店直接取。網站的外帶清單可以先選好，按「複製點餐內容」，打電話時照著念就好。</p></details>
-      <details><summary>有外送嗎？</summary><p>店家沒有自己外送，可以用 foodpanda 點「珍多福燒臘快餐」。外送價和店內價不同。</p></details>
-      <details><summary>內用有附什麼？</summary><p>內用附湯和飲料，湯自己舀。燒臘飯配菜固定，會附菜脯。</p></details>
-      <details><summary>哪天公休？</summary><p>每週一公休。週二到週日 11:00–13:30、16:30–19:30。</p></details>
-      <details><summary>烤鴨可以單買嗎？</summary><p>可以。1/4 隻 $250、半隻 $450，不附飯。</p></details>
-      <details><summary>有素食的選擇嗎？</summary><p>精緻團膳便當是植物肉叉燒，是否全素、能不能做五辛素，請先打電話問店家。</p></details>
-      <details><summary>停車方便嗎？</summary><p>機車可以在門口臨停；開車比較不好停。</p></details>
+      <div class="qa"><h3>外帶要怎麼訂？</h3><p>打電話 04-2260-3482 跟店家說要什麼、幾點拿，到店直接取。網站的外帶清單可以先選好，按「複製點餐內容」，打電話時照著念就好。</p></div>
+      <div class="qa"><h3>有外送嗎？</h3><p>店家沒有自己外送，可以用 foodpanda 點「珍多福燒臘快餐」。外送價和店內價不同。</p></div>
+      <div class="qa"><h3>內用有附什麼？</h3><p>內用附湯和飲料，湯自己舀。燒臘飯配菜固定，會附菜脯。</p></div>
+      <div class="qa"><h3>哪天公休？</h3><p>每週一公休。週二到週日 11:00–13:30、16:30–19:30。</p></div>
+      <div class="qa"><h3>烤鴨可以單買嗎？</h3><p>可以。1/4 隻 $250、半隻 $450，不附飯。</p></div>
+      <div class="qa"><h3>有素食的選擇嗎？</h3><p>精緻團膳便當是植物肉叉燒，是否全素、能不能做五辛素，請先打電話問店家。</p></div>
+      <div class="qa"><h3>停車方便嗎？</h3><p>機車可以在門口臨停；開車比較不好停。</p></div>
   </div>
 </section>
 
@@ -227,9 +224,7 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 
 <footer>
   <div class="big" aria-hidden="true">珍多福燒臘快餐</div>
-  <nav class="foot-nav" aria-label="頁尾選單">
-    <a href="#menu">價目表</a><a href="#order">外帶清單</a><a href="#group">團體訂餐</a><a href="#faq">常見問題</a><a href="#visit">時間地點</a><a href="tel:0422603482">打電話 04-2260-3482</a><a href="https://maps.app.goo.gl/tdvQNgQfdau8ug4D8" target="_blank" rel="noopener">Google 地圖導航</a><a href="#top">回到最上面 ↑</a>
-  </nav>
+  <nav class="foot-nav" aria-label="頁尾選單"><a href="#menu">價目表</a><a href="#visit">時間地點</a><a href="tel:0422603482">打電話 04-2260-3482</a><a href="https://maps.app.goo.gl/tdvQNgQfdau8ug4D8" target="_blank" rel="noopener">Google 地圖導航</a></nav>
   <div class="meta">
     <p>逢甲 30 年老店・臺中市南區復興路二段 129-1 號・電話 <span class="num">04-2260-3482</span>・週一公休・取餐時間可選到 <span class="num" data-last></span></p>
     <p class="credit">提案用示範網站，非店家官方網站。照片取自店家 foodpanda 菜單（外送盒裝，內用擺盤可能不同）；烤鴨腿飯照片是用烤雞腿飯照片調色的示意圖。</p>
@@ -259,7 +254,6 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DAYS=['日','一','二','三','四','五','六'];
 const SLOTS=[[660,810],[990,1170]];
 const fmt=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-{const tk=document.querySelector('.ticker .tk');tk.insertAdjacentHTML('beforeend',[...tk.children].map(c=>c.outerHTML.replace('<span','<span aria-hidden="true"')).join(''))}
 // 最晚取餐＝每段打烊前 15 分（和取餐時間選單同一個規則）
 document.querySelectorAll('[data-last]').forEach(el=>el.textContent=SLOTS.map(([,e])=>fmt(e-15)).join('、'));
 const openDay=d=>d!==1;
