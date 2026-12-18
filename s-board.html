@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
+<title>珍多福燒臘快餐｜台中南區復興路（價目表風格）</title>
+<link rel="icon" href="img/icon-48.png" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 價目表風格：來燒臘店的人先看牆上的價目表再點菜，所以首屏就是一面放大的價目表，菜名用點線連到價錢。顏色取琺瑯價目牌常見的墨綠配奶白。 */
+:root{--bg:#E6ECE6;--board:#FBFCF8;--ink:#15241C;--soft:#4A5A51;--line:#C9D3CB;--g:#1D5540;--g-d:#143D2E;--m:clamp(16px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.02em}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--m)}
+
+header.wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(20px,2.4vw,32px)}
+h1{font-size:clamp(34px,5.4vw,72px);line-height:1.15;font-weight:900;color:var(--g);letter-spacing:.06em}
+.meta{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;font-size:16px;color:var(--soft)}
+#status{font-weight:700;color:var(--ink)}
+#status::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#9AA39D;margin-right:8px;vertical-align:2px}
+#status[data-open="true"]::before{background:#2E8A57}
+.tel{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:var(--g);color:#fff;font-weight:700;text-decoration:none;font-size:18px;transition:background-color 150ms}
+@media (hover:hover){.tel:hover{background:var(--g-d)}}
+
+/* 價目牌 */
+.board{background:var(--board);border-top:10px solid var(--g);box-shadow:0 1px 0 var(--line);padding:clamp(20px,3vw,40px) clamp(16px,3vw,44px) clamp(24px,3vw,40px)}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;padding-bottom:16px;border-bottom:3px double var(--g)}
+.bh h2{font-size:clamp(26px,3vw,38px);font-weight:900;color:var(--g);letter-spacing:.3em}
+.bh p{font-size:16px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:0 clamp(24px,3.4vw,56px);margin-top:8px}
+.g{padding-top:20px}
+.g h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:21px;font-weight:900;color:var(--g);padding-bottom:6px;border-bottom:2px solid var(--g)}
+.g h3 small{font-size:14px;font-weight:500;color:var(--soft)}
+.add{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 0;border:0;border-bottom:1px solid var(--line);background:none;font:500 19px/1.4 "Noto Sans TC",sans-serif;color:var(--ink);text-align:left;cursor:pointer}
+.add .dots{flex:1;min-width:16px;align-self:center;height:0;border-bottom:2px dotted #9DAAA1;margin-top:6px}
+.add b{font-size:24px;font-weight:700;color:var(--g)}
+.add .q{flex:none;display:grid;place-items:center;width:36px;height:36px;border:1.5px solid var(--g);color:var(--g);font-size:18px;font-weight:700;transition:background-color 150ms,color 150ms}
+.add.has .q{background:var(--g);color:#fff}
+@media (hover:hover){.add:hover .nm{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.add:hover .q{background:var(--g);color:#fff}}
+.add:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.pic{margin-top:24px}
+.pic img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.pic figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+
+/* 客人說 */
+.said{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,24px);margin-top:clamp(48px,7vw,88px)}
+.said h2{grid-column:1/-1;font-size:clamp(24px,2.6vw,32px);font-weight:900;color:var(--g);letter-spacing:.1em}
+.said figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.said figcaption{padding-top:10px;font-size:16px}
+.said figcaption b{display:block;font-size:17px}
+.said figcaption span{color:var(--soft)}
+
+/* 清單＋時間地點 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:clamp(48px,7vw,88px);align-items:start}
+.two h2{font-size:clamp(24px,2.6vw,32px);font-weight:900;color:var(--g);letter-spacing:.1em;padding-bottom:10px;border-bottom:3px double var(--g)}
+#order{background:var(--board);padding:clamp(20px,3vw,36px);border-top:10px solid var(--g)}
+#order h2{display:flex;justify-content:space-between;align-items:baseline}
+#count{font-size:18px;color:var(--soft);font-weight:500}
+#lines{list-style:none}
+#lines li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+#lines .empty{color:var(--soft);padding:16px 0}
+.ln .num{color:var(--soft);margin-left:10px}
+.qty{display:flex;align-items:center;flex:none}
+.qty button{width:44px;height:44px;border:1.5px solid var(--g);background:none;color:var(--g);font-size:20px;cursor:pointer}
+.qty output{min-width:36px;text-align:center;font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;font-weight:700}
+.total b{font-size:34px;color:var(--g)}
+#order label{display:block;font-weight:700;margin-top:4px}
+#pickup{width:100%;min-height:48px;margin-top:6px;padding:0 12px;border:1.5px solid var(--ink);background:#fff;font:500 17px "Noto Sans TC",sans-serif;color:var(--ink)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.acts>*{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 12px;font:700 17px "Noto Sans TC",sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--g)}
+#copy{background:none;color:var(--g)}
+#copy:disabled{color:#7D8A82;border-color:var(--line);cursor:default}
+.acts a{background:var(--g);color:#fff}
+#toast{min-height:1.75em;margin-top:8px;font-weight:700;color:var(--g)}
+.fine{font-size:14px;color:var(--soft)}
+#hours{list-style:none;margin-top:8px}
+#hours li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+#hours li.today{font-weight:700;color:var(--g)}
+#hours li span:last-child{white-space:nowrap}
+@media (max-width:420px){#hours{font-size:16px}}
+.visit p{margin-top:16px}
+.visit .go{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;font-weight:700;color:var(--g);text-underline-offset:6px}
+.visit ul.tips{margin:12px 0 0 1.2em;color:var(--soft)}
+
+footer{margin-top:clamp(64px,9vw,112px);padding-bottom:120px;font-size:15px;color:var(--soft)}
+footer .wrap{background:linear-gradient(var(--g),var(--g)) var(--m) 0/calc(100% - 2*var(--m)) 2px no-repeat;padding-top:28px}
+footer b{color:var(--ink)}
+footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--g);text-underline-offset:5px}
+
+.cartbar{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:5;display:flex;align-items:center;gap:18px;min-height:52px;padding:0 8px 0 20px;background:var(--g-d);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.cartbar b{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;background:#fff;color:var(--g-d)}
+
+@media (max-width:980px){
+  .cols{grid-template-columns:1fr 1fr}
+  .cols>div:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+  .said{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .cols,.cols>div:nth-child(3){grid-template-columns:1fr}
+  .board{margin:0 calc(var(--m) * -1)}
+  .add{font-size:18px}.add b{font-size:22px}
+  .cartbar{left:10px;right:10px;translate:none;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<header class="wrap">
+  <h1>珍多福燒臘快餐</h1>
+  <div class="meta"><span id="status">營業時間</span><span>臺中市南區復興路二段 129-1 號</span><a class="tel num" href="tel:0422603482">04-2260-3482</a></div>
+</header>
+
+<main class="wrap">
+<section class="board" id="menu" aria-labelledby="mt">
+  <div class="bh"><h2 id="mt">價目表</h2><p>照店內牆上的價目表（2026 年 4 月）。按一下加進外帶清單。</p></div>
+  <div class="cols" id="list"></div>
+</section>
+
+<section class="said" aria-labelledby="st">
+  <h2 id="st">客人說</h2>
+  <figure><img src="img/trio.webp" width="800" height="585" alt="三寶飯：叉燒、油雞、烤鴨裝在紙盒裡" loading="lazy"><figcaption><b>三寶飯 <span class="num">$120</span></b><span>「油雞皮很滑，叉燒多汁」</span></figcaption></figure>
+  <figure><img src="img/pork.webp" width="800" height="585" alt="燒肉飯：外皮起泡的脆皮燒肉" loading="lazy"><figcaption><b>燒肉飯 <span class="num">$100</span></b><span>「脆皮鹹香，肉不柴」</span></figcaption></figure>
+  <figure><img src="img/charsiu.webp" width="800" height="585" alt="叉燒飯：紅邊蜜汁叉燒" loading="lazy"><figcaption><b>叉燒飯 <span class="num">$95</span></b><span>「叉燒 juicy」</span></figcaption></figure>
+  <figure><img src="img/chicken.webp" width="800" height="585" alt="油雞飯：皮滑的油雞" loading="lazy"><figcaption><b>油雞飯 <span class="num">$95</span></b><span>「油雞的皮很滑」</span></figcaption></figure>
+</section>
+
+<div class="two">
+  <section id="order" aria-labelledby="ot">
+    <h2 id="ot">外帶清單 <span class="num" id="count">0 份</span></h2>
+    <ul id="lines"></ul>
+    <p class="total"><span>合計</span><b class="num" id="total">$0</b></p>
+    <label for="pickup">取餐時間</label><select id="pickup"></select>
+    <div class="acts"><button id="copy" type="button" disabled>複製點餐內容</button><a href="tel:0422603482">打給店家</a></div>
+    <p id="toast" role="status"></p>
+    <p class="fine">這裡不會送出訂單，請打電話 04-2260-3482 向店家預訂，到店直接拿。價格以現場為準；foodpanda 外送價和店內不同。</p>
+  </section>
+  <section class="visit" id="visit" aria-labelledby="vt">
+    <h2 id="vt">時間地點</h2>
+    <ul id="hours" class="num"></ul>
+    <p>取餐時間可選到 <b class="num" data-last></b></p>
+    <p><b>臺中市南區復興路二段 129-1 號</b><br>逢甲做了 30 年，現在搬到南區復興路。</p>
+    <ul class="tips"><li>門口是紅底黃字招牌「珍多福燒臘快餐店」</li><li>內用附湯和飲料，湯自己舀</li><li>機車可以在門口臨停，開車較不好停</li></ul>
+    <a class="go" href="https://maps.app.goo.gl/tdvQNgQfdau8ug4D8" target="_blank" rel="noopener">Google 地圖導航</a>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap"><b>珍多福燒臘快餐</b>・臺中市南區復興路二段 129-1 號・<span class="num">04-2260-3482</span>・週二至週日 11:00–13:30、16:30–19:30，週一公休<br>
+<a href="https://maps.app.goo.gl/tdvQNgQfdau8ug4D8" target="_blank" rel="noopener">Google 地圖導航</a><br>
+提案用示範網站，非店家官方網站。照片取自店家 foodpanda 菜單（外送盒裝，內用擺盤可能不同）；烤鴨腿飯照片是用烤雞腿飯照片調色的示意圖。</div></footer>
+
+<a class="cartbar" id="cartbar" href="#order" hidden><span id="cbText"></span><b>看清單</b></a>
+
+<script src="menu.js"></script>
+<script>
+{
+  const NOTE={'燒臘飯':'配菜固定，附菜脯','大碗公':'含滷蛋，不含配菜','烤鴨單買':'不附飯'};
+  const COLS=[['燒臘飯'],['雞腿・鴨腿','大碗公'],['便當','烤鴨單買']];
+  const grp=c=>`<div class="g"><h3>${c}${NOTE[c]?`<small>${NOTE[c]}</small>`:''}</h3>`+
+    MENU.map((m,i)=>m.cat!==c?'':`<button class="add" type="button" data-add="${i}" aria-label="${m.name} ${m.price} 元，加進外帶清單"><span class="nm">${m.name}</span><span class="dots"></span><b class="num">${m.price}</b><span class="q" aria-hidden="true">＋</span></button>`).join('')+'</div>';
+  document.getElementById('list').innerHTML=COLS.map((cs,k)=>`<div>${cs.map(grp).join('')}${k===2?'<figure class="pic"><img src="img/all.webp" width="1200" height="878" alt="珍多福招牌飯：叉燒、油雞、烤鴨、燒肉、臘味和香腸鋪滿一盒"><figcaption>珍多福招牌飯 $135，六樣燒臘一盒全部吃到</figcaption></figure>':''}</div>`).join('');
+}
+</script>
+<script src="s-cart.js"></script>
+<script src="switch.js"></script>
+</body></html>
