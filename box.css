@@ -53,7 +53,6 @@ html[data-style="box"] .ticket::before{content:"";position:absolute;left:0;right
 .ticket .go .num{font-weight:500}
 
 /* 區塊標題：粗黑體，編號用盒子色小標 */
-html[data-style="box"] .shead::before{content:"No." counter(sec,decimal-leading-zero);color:var(--brand-text)}
 html[data-style="box"] .shead h2{font-size:clamp(32px,4vw,56px)}
 html[data-style="box"] .cat{font:900 21px var(--head);color:var(--ink)}
 html[data-style="box"] .cat::after{height:1.5px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 11px);opacity:1}
@@ -63,14 +62,6 @@ html[data-style="box"] .side{border-radius:0 var(--r) var(--r) 0}
 html[data-style="box"] .side figure{background:var(--tone)}
 html[data-style="box"] .slip .r{background:var(--tone)}
 html[data-style="box"] .slip li:nth-child(odd){background:var(--bg);border-radius:10px}
-html[data-style="box"] .story .yr{color:var(--ink)}
-html[data-style="box"] .story .yr::after{content:"";display:block;width:1.6em;height:.14em;margin-top:.08em;background:var(--hi);border-radius:.1em}
-html[data-style="box"] .story li{background:var(--paper);box-shadow:0 1px 2px rgba(43,33,24,.08)}
-html[data-style="box"] .group{background:var(--tone);color:var(--ink)}
-html[data-style="box"] .group h3,html[data-style="box"] .group .price{color:var(--ink)}
-html[data-style="box"] .group .price small{color:var(--soft)}
-html[data-style="box"] .faq details{box-shadow:0 1px 2px rgba(43,33,24,.08)}
-html[data-style="box"] .faq summary::after{color:var(--brand-text)}
 html[data-style="box"] .hours li.today{border-radius:10px}
 html[data-style="box"] footer{background:var(--tone);color:var(--ink)}
 html[data-style="box"] footer .big{font-weight:900;letter-spacing:-.01em}
