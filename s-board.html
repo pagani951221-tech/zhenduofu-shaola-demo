@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant-TW" data-intro="img/icon-180.png"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
 <title>珍多福燒臘快餐｜台中南區復興路（價目表風格）</title>
 <link rel="icon" href="img/icon-48.png" sizes="48x48">
@@ -16,9 +16,47 @@ a{color:inherit}
 .num{font-variant-numeric:tabular-nums}
 .wrap{max-width:1320px;margin:0 auto;padding:0 var(--m)}
 
-header.wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;padding-top:clamp(28px,4vw,52px);padding-bottom:clamp(20px,2.4vw,32px)}
-h1{font-size:clamp(34px,5.4vw,72px);line-height:1.15;font-weight:900;color:var(--g);letter-spacing:.06em}
-.meta{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;font-size:16px;color:var(--soft)}
+/* 首屏（300 萬版）：把價目牌上的一行「燒臘飯……80」放大成整個畫面寬，點線拉過去，雙併飯照片從點線上壓下來；
+   右下再列三行真的價目。往下捲時這一行價目慢慢升起變淡，照片往上推近蓋過去。 */
+html .lx-intro img{width:min(120px,30vw);border-radius:24px}
+i[data-count]{font-style:normal}
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);align-items:start;padding-top:clamp(24px,3vw,40px);padding-bottom:clamp(48px,7vw,96px)}
+h1{grid-row:1;grid-column:1/7;align-self:center;font-size:clamp(28px,2.8vw,40px);line-height:1.2;font-weight:900;color:var(--g);letter-spacing:.06em}
+.meta{grid-row:1;grid-column:7/13;justify-content:flex-end;display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;font-size:16px;color:var(--soft)}
+.big{grid-row:2;grid-column:1/-1;display:flex;align-items:baseline;gap:clamp(10px,1.6vw,24px);margin-top:clamp(24px,3.4vw,52px);color:var(--g);font-weight:900;line-height:1;white-space:nowrap;pointer-events:none;position:relative;z-index:2}
+.big .w{font-size:clamp(56px,10.8vw,156px);letter-spacing:.04em}
+.big .dl{flex:1;min-width:20px;height:clamp(6px,.7vw,10px);margin-bottom:.06em;background:radial-gradient(circle,var(--g) 40%,transparent 46%) 0 50%/clamp(14px,1.6vw,24px) 100% repeat-x;transform-origin:left}
+.big b{font-size:clamp(76px,15vw,216px);font-weight:700}
+.big small{font-size:clamp(18px,2.2vw,32px);font-weight:700;margin-left:.25em;letter-spacing:.04em}
+.hp{grid-row:2/4;grid-column:5/10;margin-top:calc(clamp(24px,3.4vw,52px) + clamp(48px,11.2vw,160px));position:relative;z-index:1}
+.hp .ph{overflow:hidden;background:var(--board);box-shadow:0 30px 60px -36px rgba(21,36,28,.55)}
+.hp img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:46% 60%}
+.hp figcaption{margin-top:8px;font-size:14px;color:var(--soft)}
+.ht{grid-row:3;grid-column:1/5;padding-top:clamp(20px,2.4vw,32px)}
+.ht p{font-size:16px;color:var(--soft)}
+.ht a{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;font-weight:700;color:var(--g);text-underline-offset:6px;text-decoration-thickness:2px}
+.from{grid-row:3;grid-column:10/13;list-style:none;padding-top:clamp(20px,2.4vw,32px)}
+.from li{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:17px}
+.from li span{flex:1;align-self:center;height:0;border-bottom:2px dotted #9DAAA1;margin-top:6px}
+.from b{font-size:24px;font-weight:700;color:var(--g)}
+@media (prefers-reduced-motion:no-preference){
+  .big .w,.big b{animation:zdf-up 1s var(--ease,cubic-bezier(.16,1,.3,1)) both}
+  .big b{animation-delay:.12s}
+  .big .dl{animation:zdf-draw 1s cubic-bezier(.65,0,.35,1) .2s both}
+  .hp{animation:zdf-settle 1.15s cubic-bezier(.16,1,.3,1) .12s both}
+}
+@keyframes zdf-up{from{opacity:0;translate:0 24%}}
+@keyframes zdf-draw{from{scale:0 1}}
+@keyframes zdf-settle{from{opacity:0;translate:0 56px;scale:1.03}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero{view-timeline:--hero block}
+    .big{animation:zdf-lift linear both;animation-timeline:--hero;animation-range:exit 0% exit 85%}
+    .hp{animation:zdf-settle 1.15s cubic-bezier(.16,1,.3,1) .12s both,zdf-push linear both;animation-timeline:auto,--hero;animation-range:normal,exit 0% exit 90%}
+  }
+}
+@keyframes zdf-lift{to{transform:translateY(-35%);opacity:.2}}
+@keyframes zdf-push{to{transform:translateY(-10%) scale(1.04)}}
 #status{font-weight:700;color:var(--ink)}
 #status::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#9AA39D;margin-right:8px;vertical-align:2px}
 #status[data-open="true"]::before{background:#2E8A57}
@@ -95,12 +133,21 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;
 .cartbar b{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;background:#fff;color:var(--g-d)}
 
 @media (max-width:980px){
+  .hero>*{grid-column:1/-1}
+  .meta{grid-row:2;justify-content:flex-start;margin-top:12px}
+  .big{grid-row:3}
+  .hp{grid-row:4;grid-column:2/12;margin-top:-3vw}
+  .ht{grid-row:5;grid-column:1/7}
+  .from{grid-row:5;grid-column:7/13}
   .cols{grid-template-columns:1fr 1fr}
   .cols>div:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
   .said{grid-template-columns:1fr 1fr}
   .two{grid-template-columns:1fr}
 }
 @media (max-width:640px){
+  .big .w{font-size:13.6vw}.big b{font-size:19vw}.big small{font-size:4.6vw}
+  .hp{grid-column:1/-1;margin-top:-2vw}
+  .ht,.from{grid-column:1/-1}.from{grid-row:6}
   .cols,.cols>div:nth-child(3){grid-template-columns:1fr}
   .board{margin:0 calc(var(--m) * -1)}
   .add{font-size:18px}.add b{font-size:22px}
@@ -109,19 +156,27 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 
-<header class="wrap">
-  <h1>珍多福燒臘快餐</h1>
+<header class="wrap hero">
+  <h1 data-lines>珍多福燒臘快餐</h1>
   <div class="meta"><span id="status">營業時間</span><span>臺中市南區復興路二段 129-1 號</span><a class="tel num" href="tel:0422603482">04-2260-3482</a></div>
+  <p class="big"><span class="w">燒臘飯</span><span class="dl" aria-hidden="true"></span><b class="num"><i data-count>80</i><small>元起</small></b></p>
+  <figure class="hp"><div class="ph" data-par><img src="img/duo.webp" width="800" height="585" alt="雙併飯：烤鴨和油雞腿裝在紙盒裡，旁邊一杯白飯" fetchpriority="high"></div><figcaption>雙併飯・挑兩樣燒臘一起配飯</figcaption></figure>
+  <div class="ht"><p>叉燒、油雞、烤鴨、燒肉現切，鋪滿一盒。逢甲做了 30 年，現在搬到南區復興路。</p><a href="#menu">看整面價目表</a></div>
+  <ul class="from num" aria-label="招牌價目">
+    <li>珍多福招牌飯<span></span><b><i data-count>135</i></b></li>
+    <li>三寶飯<span></span><b><i data-count>120</i></b></li>
+    <li>雙併飯<span></span><b><i data-count>110</i></b></li>
+  </ul>
 </header>
 
 <main class="wrap">
 <section class="board" id="menu" aria-labelledby="mt">
-  <div class="bh"><h2 id="mt">價目表</h2><p>照店內牆上的價目表（2026 年 4 月）。按一下加進外帶清單。</p></div>
+  <div class="bh"><h2 id="mt" data-lines>價目表</h2><p>照店內牆上的價目表（2026 年 4 月）。按一下加進外帶清單。</p></div>
   <div class="cols" id="list"></div>
 </section>
 
-<section class="said" aria-labelledby="st">
-  <h2 id="st">客人說</h2>
+<section class="said" aria-labelledby="st" data-zoom-group>
+  <h2 id="st" data-lines>客人說</h2>
   <figure><img src="img/trio.webp" width="800" height="585" alt="三寶飯：叉燒、油雞、烤鴨裝在紙盒裡" loading="lazy"><figcaption><b>三寶飯 <span class="num">$120</span></b><span>「油雞皮很滑，叉燒多汁」</span></figcaption></figure>
   <figure><img src="img/pork.webp" width="800" height="585" alt="燒肉飯：外皮起泡的脆皮燒肉" loading="lazy"><figcaption><b>燒肉飯 <span class="num">$100</span></b><span>「脆皮鹹香，肉不柴」</span></figcaption></figure>
   <figure><img src="img/charsiu.webp" width="800" height="585" alt="叉燒飯：紅邊蜜汁叉燒" loading="lazy"><figcaption><b>叉燒飯 <span class="num">$95</span></b><span>「叉燒 juicy」</span></figcaption></figure>
@@ -139,7 +194,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;
     <p class="fine">這裡不會送出訂單，請打電話 04-2260-3482 向店家預訂，到店直接拿。價格以現場為準；foodpanda 外送價和店內不同。</p>
   </section>
   <section class="visit" id="visit" aria-labelledby="vt">
-    <h2 id="vt">時間地點</h2>
+    <h2 id="vt" data-lines>時間地點</h2>
     <ul id="hours" class="num"></ul>
     <p>取餐時間可選到 <b class="num" data-last></b></p>
     <p><b>臺中市南區復興路二段 129-1 號</b><br>逢甲做了 30 年，現在搬到南區復興路。</p>
@@ -167,4 +222,5 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;
 </script>
 <script src="s-cart.js"></script>
 <script src="switch.js"></script>
+<script src="lux.js"></script>
 </body></html>

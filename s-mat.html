@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant-TW" data-intro="img/icon-180.png"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
 <title>珍多福燒臘快餐｜台中南區復興路（竹蓆風格）</title>
 <link rel="icon" href="img/icon-48.png" sizes="48x48">
@@ -24,10 +24,15 @@ header nav{display:flex;gap:20px}
 header .tel{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--navy);color:var(--navy);font-weight:700;text-decoration:none}
 @media (hover:hover){header nav a:hover{text-decoration:underline;text-underline-offset:6px}}
 
-/* 首屏：左邊藏青，右邊照片 */
-.hero{display:grid;grid-template-columns:5fr 7fr;max-width:1320px;margin:0 auto;min-height:min(640px,calc(100svh - 160px))}
-.hero .t{background:var(--navy);color:#fff;padding:clamp(28px,4vw,64px);display:flex;flex-direction:column;justify-content:flex-end}
-.hero h1{font:700 clamp(34px,4.2vw,58px)/1.35 "Noto Serif TC",serif;letter-spacing:.06em}
+/* 首屏（300 萬版）：左邊一大塊藏青當那本筆記本，特大白色明體標題寫在上面；竹蓆上的叉燒飯照片從右邊壓上筆記本的一角，
+   像擺盤拍照那樣。往下捲時筆記本上的字慢慢往上退，照片往前推近、往上蓋過去。 */
+html .lx-intro img{width:min(120px,30vw);border-radius:24px}
+i[data-count]{font-style:normal}
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);max-width:1320px;margin:0 auto;padding:clamp(8px,1.4vw,20px) var(--m) 0}
+.hero .t{grid-row:1;grid-column:1/8;background:var(--navy);color:#fff;padding:clamp(36px,5vw,80px) clamp(28px,4vw,64px) clamp(32px,4vw,56px);margin-right:calc(-1*clamp(12px,2vw,28px));display:flex;flex-direction:column;justify-content:flex-end;min-height:min(680px,calc(100svh - 150px))}
+.hero .t{padding-right:calc(clamp(28px,4vw,64px) + 4vw)}
+.hero .k{font:700 16px "Noto Serif TC",serif;letter-spacing:.24em;color:#C9D2DE;margin-bottom:auto}
+.hero h1{font:700 clamp(40px,6.3vw,98px)/1.2 "Noto Serif TC",serif;letter-spacing:.06em;margin-top:32px}
 .hero p{margin-top:18px;color:#D9DFE8;max-width:24em}
 .hero .st{margin-top:22px;font-weight:700;color:#fff}
 .hero .st::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#8C97A8;margin-right:8px;vertical-align:2px}
@@ -36,8 +41,26 @@ header .tel{display:inline-flex;align-items:center;min-height:44px;padding:0 18p
 .hero .go a{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;font-weight:700;text-decoration:none;border:1.5px solid #fff;transition:background-color 150ms,color 150ms}
 .hero .go a:first-child{background:#fff;color:var(--navy)}
 @media (hover:hover){.hero .go a:last-child:hover{background:#fff;color:var(--navy)}}
-.hero figure{position:relative;overflow:hidden;background:#C9B48F}
-.hero figure img{width:100%;height:100%;object-fit:cover}
+.hero figure{grid-row:1;grid-column:7/13;align-self:end;margin-bottom:clamp(-72px,-5vw,-32px);position:relative;z-index:1}
+.hero .ph{overflow:hidden;background:#C9B48F;box-shadow:0 40px 80px -40px rgba(19,26,37,.6)}
+.hero .ph img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:40% 50%}
+.hero figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:15px;color:var(--soft)}
+.hero figcaption b{font:700 20px "Noto Serif TC",serif;color:var(--navy)}
+@media (prefers-reduced-motion:no-preference){
+  .hero .t{animation:zdf-wipe 1.1s cubic-bezier(.76,0,.24,1) both}
+  .hero figure{animation:zdf-settle 1.2s cubic-bezier(.16,1,.3,1) .1s both}
+}
+@keyframes zdf-wipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes zdf-settle{from{opacity:0;translate:48px 32px}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero{view-timeline:--hero block}
+    .hero .t>*{animation:zdf-back linear both;animation-timeline:--hero;animation-range:exit 0% exit 80%}
+    .hero figure{animation:zdf-settle 1.2s cubic-bezier(.16,1,.3,1) .1s both,zdf-push linear both;animation-timeline:auto,--hero;animation-range:normal,exit 0% exit 90%}
+  }
+}
+@keyframes zdf-back{to{transform:translateY(-40px);opacity:.15}}
+@keyframes zdf-push{to{transform:translateY(-14%) scale(1.05)}}
 
 /* 照片型錄 */
 .sec{padding-top:clamp(56px,8vw,104px)}
@@ -112,8 +135,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;
 
 @media (max-width:1000px){
   header nav{display:none}
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero figure{order:-1;aspect-ratio:4/3}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero .t,.hero figure{grid-column:1/-1}
+  .hero .t{margin-right:0;min-height:0;padding-right:clamp(28px,4vw,64px);padding-bottom:clamp(96px,22vw,180px)}
+  .hero figure{grid-row:2;margin:clamp(-160px,-18vw,-80px) clamp(12px,4vw,40px) 0}
+  .hero .ph img{aspect-ratio:4/3}
   .grid{grid-template-columns:1fr 1fr}
   .plain{grid-template-columns:1fr 1fr}
   .order,.visit .wrap{grid-template-columns:1fr}
@@ -142,22 +168,23 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;
 <main>
 <section class="hero" aria-labelledby="ht">
   <div class="t">
-    <h1 id="ht">燒臘現切，<br>鋪滿一盒</h1>
-    <p>叉燒、油雞、烤鴨、燒肉，80 元起。逢甲做了 30 年，現在搬到南區復興路。內用附湯和飲料，湯自己舀。</p>
+    <p class="k">珍多福燒臘快餐</p>
+    <h1 id="ht" data-lines>燒臘現切，<br>鋪滿一盒</h1>
+    <p>叉燒、油雞、烤鴨、燒肉，<i data-count>80</i> 元起。逢甲做了 30 年，現在搬到南區復興路。內用附湯和飲料，湯自己舀。</p>
     <p class="st" id="status">營業時間</p>
     <div class="go"><a href="#menu">看照片點菜</a><a href="tel:0422603482">打電話訂外帶</a></div>
   </div>
-  <figure><img src="img/charsiu.webp" width="800" height="585" alt="叉燒飯：一盒叉燒、青菜和冬粉，擺在竹蓆上，旁邊一碗白飯和一顆芝麻球" fetchpriority="high"></figure>
+  <figure><div class="ph" data-par><img src="img/charsiu.webp" width="800" height="585" alt="叉燒飯：一盒叉燒、青菜和冬粉，擺在竹蓆上，旁邊一碗白飯和一顆芝麻球" fetchpriority="high"></div><figcaption><span>叉燒飯・紅邊蜜汁叉燒</span><b class="num">$<i data-count>95</i></b></figcaption></figure>
 </section>
 
 <section class="wrap sec" id="menu" aria-labelledby="mt">
-  <div class="sh"><h2 id="mt">照片菜單</h2><p>價錢照店內牆上的價目表（2026 年 4 月）。照片取自店家 foodpanda 菜單（外送盒裝）。燒臘飯配菜固定，會附菜脯。</p></div>
-  <div id="list"></div>
+  <div class="sh"><h2 id="mt" data-lines>照片菜單</h2><p>價錢照店內牆上的價目表（2026 年 4 月）。照片取自店家 foodpanda 菜單（外送盒裝）。燒臘飯配菜固定，會附菜脯。</p></div>
+  <div id="list" data-zoom-group></div>
 </section>
 
 <section class="wrap sec order" aria-labelledby="ot">
   <div class="why">
-    <h2 id="ot" class="serif" style="font-size:clamp(28px,3vw,40px);line-height:1.3;letter-spacing:.08em">外帶先打電話</h2>
+    <h2 id="ot" class="serif" style="font-size:clamp(28px,3vw,40px);line-height:1.3;letter-spacing:.08em" data-lines>外帶先打電話</h2>
     <p>在這裡把要的選好，按「複製點餐內容」，打電話時照著念。到店直接拿。</p>
     <a class="num" href="tel:0422603482">04-2260-3482</a>
   </div>
@@ -174,8 +201,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;
 
 <section class="visit" id="visit" aria-labelledby="vt">
   <div class="wrap">
-    <div><h2 id="vt">營業時間</h2><ul id="hours"></ul><p>取餐時間可選到 <span class="num" data-last></span></p></div>
-    <div><h2>地址</h2><p><b>臺中市南區復興路二段 129-1 號</b></p><p>門口是紅底黃字招牌「珍多福燒臘快餐店」。機車可以在門口臨停，開車較不好停。</p><a class="map" href="https://maps.app.goo.gl/tdvQNgQfdau8ug4D8" target="_blank" rel="noopener">Google 地圖導航</a></div>
+    <div><h2 id="vt" data-lines>營業時間</h2><ul id="hours"></ul><p>取餐時間可選到 <span class="num" data-last></span></p></div>
+    <div><h2 data-lines>地址</h2><p><b>臺中市南區復興路二段 129-1 號</b></p><p>門口是紅底黃字招牌「珍多福燒臘快餐店」。機車可以在門口臨停，開車較不好停。</p><a class="map" href="https://maps.app.goo.gl/tdvQNgQfdau8ug4D8" target="_blank" rel="noopener">Google 地圖導航</a></div>
   </div>
 </section>
 </main>
@@ -202,4 +229,5 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;
 </script>
 <script src="s-cart.js"></script>
 <script src="switch.js"></script>
+<script src="lux.js"></script>
 </body></html>
