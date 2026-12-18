@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW" data-style="sign">
+<html lang="zh-Hant-TW" data-style="box">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,13 +21,14 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Restaurant", "name": "珍多福燒臘快餐", "image": "https://pagani951221-tech.github.io/zhenduofu-shaola-demo/img/og.jpg", "url": "https://pagani951221-tech.github.io/zhenduofu-shaola-demo/", "telephone": "+886-4-2260-3482", "servesCuisine": ["燒臘", "港式", "便當"], "priceRange": "$70–$135", "menu": "https://pagani951221-tech.github.io/zhenduofu-shaola-demo/#menu", "address": {"@type": "PostalAddress", "streetAddress": "復興路二段129-1號", "addressLocality": "南區", "addressRegion": "臺中市", "addressCountry": "TW"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "11:00", "closes": "13:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "16:30", "closes": "19:30"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "外帶要怎麼訂？", "acceptedAnswer": {"@type": "Answer", "text": "打電話 04-2260-3482 跟店家說要什麼、幾點拿，到店直接取。網站的外帶清單可以先選好，按「複製點餐內容」，打電話時照著念就好。"}}, {"@type": "Question", "name": "有外送嗎？", "acceptedAnswer": {"@type": "Answer", "text": "店家沒有自己外送，可以用 foodpanda 點「珍多福燒臘快餐」。外送價和店內價不同。"}}, {"@type": "Question", "name": "內用有附什麼？", "acceptedAnswer": {"@type": "Answer", "text": "內用附湯和飲料，湯自己舀。燒臘飯配菜固定，會附菜脯。"}}, {"@type": "Question", "name": "哪天公休？", "acceptedAnswer": {"@type": "Answer", "text": "每週一公休。週二到週日 11:00–13:30、16:30–19:30。"}}, {"@type": "Question", "name": "烤鴨可以單買嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。1/4 隻 $250、半隻 $450，不附飯。"}}, {"@type": "Question", "name": "有素食的選擇嗎？", "acceptedAnswer": {"@type": "Answer", "text": "精緻團膳便當是植物肉叉燒，是否全素、能不能做五辛素，請先打電話問店家。"}}, {"@type": "Question", "name": "停車方便嗎？", "acceptedAnswer": {"@type": "Answer", "text": "機車可以在門口臨停；開車比較不好停。"}}]}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <style>
 /* 珍多福的店家顏色：招牌紅、招牌黃（憑店家說明「紅底黃字招牌」取色）。風格在 style.css
    照片全部取自店家自己的 foodpanda 菜單（同一套拍攝） */
 :root{--brand:#982017;--brand-d:#7E1911;--hi:#F2C12E;--sign-fg:#F2C12E;--stamp:#982017;--stamp-light:#F2C12E;--bg:#F3EFE9;--paper:#FBF9F5;--tone:#E9E3DA}
 </style>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="box.css">
 <style>
 /* 頂端公告跑馬燈 */
 .ticker{background:var(--ink);color:#F1EEEA;overflow:hidden;white-space:nowrap;font-size:15px}
@@ -110,8 +111,10 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 
 <header class="sign" id="top">
   <div class="bar">
-    <span>台中南區・復興路二段 129-1 號</span>
+    <span class="logo"><i aria-hidden="true">珍</i>珍多福燒臘快餐</span>
+    <span class="addr">台中南區・復興路二段 129-1 號</span>
     <nav aria-label="主選單"><a href="#menu">價目表</a><a href="#group">團體訂餐</a><a href="#faq">常見問題</a><a href="#visit">時間地點</a><a href="tel:0422603482">04-2260-3482</a></nav>
+    <a class="call num" href="tel:0422603482">04-2260-3482</a>
     <a class="btn hi order-btn" href="#order">外帶點餐<span class="num cnt" hidden></span></a>
   </div>
   <h1 class="rise">珍多福燒臘快餐</h1>
@@ -120,8 +123,8 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
 <main>
 <div class="below">
   <div class="txt">
-    <p class="lead rise d1">叉燒、油雞、烤鴨、燒肉，<br>現切鋪滿一盒，80 元起。</p>
-    <p class="sub rise d2">逢甲做了 30 年，現在搬到南區復興路。內用附湯和飲料，湯自己舀。外帶先打電話，到店直接拿。</p>
+    <p class="lead rise d1">燒臘鋪滿一盒，<br><span class="hl num">80</span> 元起</p>
+    <p class="sub rise d2">叉燒、油雞、烤鴨、燒肉現切。逢甲做了 30 年，現在搬到南區復興路。內用附湯和飲料，湯自己舀。外帶先打電話，到店直接拿。</p>
     <div class="acts rise d3">
       <a class="btn" href="tel:0422603482">打電話預訂外帶</a>
       <a class="btn line" href="#menu">看價目表</a>
@@ -129,6 +132,12 @@ if(!sessionStorage.getItem(k)&&!matchMedia('(prefers-reduced-motion: reduce)').m
     <p class="status rise d3" aria-live="polite"><span class="dot" id="dot"></span><span id="statusText">查詢營業狀態中…</span></p>
   </div>
   <figure class="hero-pic"><img src="img/all.webp" width="1200" height="878" alt="珍多福招牌飯：叉燒、油雞、烤鴨、燒肉、臘味和香腸鋪滿一盒，旁邊一杯白飯" fetchpriority="high"></figure>
+  <form class="ticket rise d3" id="ticket" aria-label="快速外帶點餐">
+    <div class="f"><label for="tkTime">幾點拿</label><select id="tkTime"></select></div>
+    <div class="f"><label for="tkItem">要什麼</label><select id="tkItem"></select></div>
+    <div class="f"><label for="tkQty">幾份</label><select id="tkQty" class="num"></select></div>
+    <button class="go" type="submit">加進外帶清單 <span class="num" id="tkSum"></span></button>
+  </form>
 </div>
 
 <section id="menu" aria-labelledby="menuTitle">
@@ -376,6 +385,21 @@ document.getElementById('whenEdit').addEventListener('click',()=>{
   pick.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});pick.focus({preventScroll:true});
   try{pick.showPicker()}catch{} // 不支援的瀏覽器只捲過去
 });
+// 首屏快速點餐（紙盒風格的外帶單）：選好就加進下面的外帶清單，取餐時間一起帶過去
+{
+  const tk=document.getElementById('ticket'),tT=document.getElementById('tkTime'),tI=document.getElementById('tkItem'),tQ=document.getElementById('tkQty'),tS=document.getElementById('tkSum');
+  tT.innerHTML=pick.innerHTML;
+  tI.innerHTML=MENU.map((m,i)=>`<option value="${i}">${m.name}　$${m.price}</option>`).join('');
+  tQ.innerHTML=Array.from({length:10},(_,k)=>`<option>${k+1}</option>`).join('');
+  const sum=()=>tS.textContent='$'+MENU[+tI.value].price*+tQ.value;
+  tI.addEventListener('change',sum);tQ.addEventListener('change',sum);sum();
+  tk.addEventListener('submit',e=>{
+    e.preventDefault();const i=+tI.value;
+    change(i,+tQ.value);pick.value=tT.value;syncWhen();
+    toast.textContent=`${MENU[i].name} ${tQ.value} 份已加入外帶清單`;offerDuck(i);
+    document.getElementById('order').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  });
+}
 
 document.getElementById('copy').addEventListener('click',async()=>{
   const items=MENU.map((m,i)=>qty[i]?`${m.name} ${qty[i]} 份`:'').filter(Boolean).join('、');
