@@ -83,6 +83,10 @@
 html .lx-intro img{width:min(120px,30vw);border-radius:24px}
 i[data-count]{font-style:normal}
 html[data-style="box"] .bar nav a{min-height:44px}
+html[data-style="box"] .bar .logo i{flex:none}
+html[data-style="box"] .ticket .f{position:relative;padding:0}
+html[data-style="box"] .ticket label{position:absolute;left:16px;top:6px;pointer-events:none}
+html[data-style="box"] .ticket select{min-height:62px;padding:24px 16px 6px}
 html[data-style="box"] .below{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);align-items:start;padding-bottom:clamp(24px,4vw,56px)}
 html[data-style="box"] .mega{display:flex;justify-content:space-between;grid-row:1;grid-column:1/-1;margin-top:clamp(8px,1.4vw,22px);font:900 clamp(104px,20vw,300px)/.92 var(--head);letter-spacing:0;color:var(--ink);pointer-events:none;user-select:none}
 html[data-style="box"] .mega span{display:block}
@@ -124,9 +128,13 @@ html[data-style="box"] .ticket{grid-row:3;grid-column:5/13;width:auto;margin:-52
   html[data-style="box"] .below{grid-template-columns:minmax(0,1fr)}
   html[data-style="box"] .below>*{grid-column:1;grid-row:auto}
   html[data-style="box"] .txt{display:contents}
+  html[data-style="box"] .bar .logo{font-size:min(20px,5vw)}
   html[data-style="box"] .mega{order:1;font-size:27vw;margin-top:6px}
-  html[data-style="box"] .hero-pic{order:2;margin-top:-9vw;height:auto}
+  html[data-style="box"] .hero-pic{order:2;margin-top:-9vw;aspect-ratio:auto;height:clamp(170px,calc(100svh - 398px - 16vw),66vw)}
   html[data-style="box"] .ticket{order:3;margin:-28px 8px 0;width:auto}
+  html[data-style="box"] .ticket select{min-height:54px;padding:22px 16px 2px}
+  html[data-style="box"] .ticket label{top:4px}
+  html[data-style="box"] .ticket .go{min-height:50px}
   html[data-style="box"] .lead{order:4;margin-top:28px;font-size:clamp(30px,9vw,40px)}
   html[data-style="box"] .sub{order:5}
   html[data-style="box"] .status{order:6;justify-self:start}
