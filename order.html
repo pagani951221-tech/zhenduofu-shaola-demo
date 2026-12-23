@@ -7,6 +7,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#A3231A">
 <title>珍多福｜掃碼點餐</title>
+<link rel="icon" href="img/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -28,10 +30,11 @@ header{background:var(--red);color:#fff;padding:14px 0 16px}
 header b{display:block;font-weight:900;color:var(--yel);font-size:22px;letter-spacing:.06em}
 header p{color:#F7E3D9;font-size:15px}
 .seat{display:inline-block;margin-top:8px;background:var(--yel);color:var(--ink);font-weight:900;font-size:20px;padding:2px 12px}
+.seat:empty{display:none}
 
 .cat{font-size:15px;color:var(--soft);font-weight:700;margin:20px 0 6px}
 .list{background:var(--paper)}
-.it{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 10px;border-bottom:1px solid var(--tone)}
+.it{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;border-bottom:1px solid var(--tone)}
 .it:last-child{border-bottom:0}
 .it img{width:64px;height:47px;flex:none;object-fit:cover}
 .it .w{flex:1;line-height:1.35}
@@ -41,7 +44,7 @@ header p{color:#F7E3D9;font-size:15px}
 .qty button{width:44px;height:44px;border:0;background:var(--tone);font:700 22px/1 "Noto Sans TC";cursor:pointer;transition:transform 100ms var(--ease-std)}
 .qty button:active{transform:scale(.94)}
 .qty .plus{background:var(--red);color:#fff}
-.qty output{width:28px;text-align:center;font-weight:900}
+.qty output{width:26px;text-align:center;font-weight:900}
 .qty[data-q="0"] .minus,.qty[data-q="0"] output{visibility:hidden}
 
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}

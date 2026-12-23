@@ -7,6 +7,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#A3231A">
 <title>珍多福｜老闆記帳</title>
+<link rel="icon" href="img/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -86,6 +88,7 @@ h2 small{font-size:14px;font-weight:500;color:var(--soft)}
 .month div{background:var(--paper);padding:10px 12px}
 .month small{display:block;font-size:14px;color:var(--soft)}
 .month strong{font-size:22px;font-weight:900}
+@media (max-width:480px){.sum,.month{gap:6px}.sum div,.month div{padding:10px 8px}.sum strong,.month strong{font-size:18px;letter-spacing:0}.sum .long,.month .long{font-size:15px}} /* 七位數也放得下 */
 table{width:100%;border-collapse:collapse;background:var(--paper);margin-top:8px;font-size:16px}
 th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--tone)}
 th:first-child,td:first-child{text-align:left}
@@ -98,9 +101,9 @@ th{font-size:14px;color:var(--soft);font-weight:500}
 .fine{font-size:15px;color:var(--soft);margin-top:10px}
 
 /* 提示列 */
-.toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;max-width:calc(100% - 24px);transition:opacity 200ms var(--ease-std),transform 200ms var(--ease-std)}
+.toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;width:max-content;max-width:calc(100% - 24px);transition:opacity 200ms var(--ease-std),transform 200ms var(--ease-std)}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.toast button{min-height:44px;padding:0 14px;border:0;background:var(--yel);color:var(--ink);font-weight:700;cursor:pointer}
+.toast button{flex:none;white-space:nowrap;min-height:44px;padding:0 14px;border:0;background:var(--yel);color:var(--ink);font-weight:700;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -131,7 +134,7 @@ th{font-size:14px;color:var(--soft);font-weight:500}
     <h2>其他收入</h2>
     <form class="form row" id="inForm">
       <input class="amt num" id="inAmt" type="number" inputmode="numeric" min="1" placeholder="金額" aria-label="收入金額" required>
-      <input class="note" id="inNote" placeholder="例如：外送平台撥款、加飯" aria-label="收入說明">
+      <input class="note" id="inNote" placeholder="例如：平台撥款" aria-label="收入說明">
       <button class="btn ink">記收入</button>
     </form>
   </section>
@@ -142,7 +145,7 @@ th{font-size:14px;color:var(--soft);font-weight:500}
       <div class="chips" id="cats"></div>
       <div class="row">
         <input class="amt num" id="outAmt" type="number" inputmode="numeric" min="1" placeholder="金額" aria-label="支出金額" required>
-        <input class="note" id="outNote" placeholder="例如：鴨 10 隻、瓦斯一桶" aria-label="支出說明">
+        <input class="note" id="outNote" placeholder="例如：鴨 10 隻" aria-label="支出說明">
         <button class="btn">記支出</button>
       </div>
     </form>
@@ -191,8 +194,10 @@ const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-let book=[];
-try{book=JSON.parse(localStorage.getItem(KEY))||[]}catch{book=[]}
+let book;
+// 接單頁結帳也會記進這本帳：每次寫入前重讀，才不會蓋掉那幾筆
+const read=()=>{try{book=JSON.parse(localStorage.getItem(KEY))||[]}catch{book=[]}};
+read();
 const save=()=>localStorage.setItem(KEY,JSON.stringify(book));
 let day=ymd(new Date());
 let last=null;
@@ -201,7 +206,7 @@ let last=null;
 function add(e){
   const now=new Date();
   e={id:now.getTime()+Math.random(),d:day,t:`${pad(now.getHours())}:${pad(now.getMinutes())}`,...e};
-  book.push(e);save();render();
+  read();book.push(e);save();render();
   last=e;toast(`${e.n} ${money(e.k==='out'?-e.a:e.a)} 已記`);
 }
 const sum=(rows,k)=>rows.filter(r=>r.k===k).reduce((s,r)=>s+r.a,0);
@@ -230,14 +235,14 @@ $('outForm').addEventListener('submit',e=>{
 });
 $('list').addEventListener('click',e=>{
   const b=e.target.closest('[data-del]');if(!b)return;
-  const i=book.findIndex(r=>String(r.id)===b.dataset.del);if(i<0)return;
+  read();const i=book.findIndex(r=>String(r.id)===b.dataset.del);if(i<0)return;
   last=book[i];book.splice(i,1);save();render();last={...last,removed:true};toast(`已刪除 ${last.n}`);
 });
 
 // 復原：剛記的刪掉，剛刪的放回去
 $('undo').addEventListener('click',()=>{
   if(!last)return;
-  if(last.removed){const {removed,...r}=last;book.push(r)}else book=book.filter(r=>r.id!==last.id);
+  read();if(last.removed){const {removed,...r}=last;book.push(r)}else book=book.filter(r=>r.id!==last.id);
   last=null;save();render();hideToast();
 });
 let tt;
@@ -264,6 +269,7 @@ function render(){
   const mi=sum(mr,'in'),mo=sum(mr,'out');
   $('mTitle').textContent=`${+ym.slice(0,4)} 年 ${+ym.slice(5)} 月`;
   $('mIn').textContent=money(mi);$('mOut').textContent=money(mo);$('mNet').textContent=money(mi-mo);
+  for(const e of document.querySelectorAll('.sum strong,.month strong'))e.classList.toggle('long',e.textContent.length>8);
   const it={};mr.filter(r=>r.k==='in'&&MENU.some(m=>m.name===r.n)).forEach(r=>{it[r.n]=it[r.n]||{q:0,a:0};it[r.n].q++;it[r.n].a+=r.a});
   const tops=Object.entries(it).sort((a,b)=>b[1].q-a[1].q).slice(0,5);
   $('top').innerHTML=tops.length?tops.map(([n,v])=>`<tr><td>${esc(n)}</td><td class="num">${v.q}</td><td class="num">${money(v.a)}</td></tr>`).join(''):'<tr><td colspan="3">還沒有資料</td></tr>';
@@ -297,6 +303,11 @@ $('restore').addEventListener('change',async e=>{
 });
 
 render();
+
+// 別頁記了帳、或頁面放過夜再打開：重讀帳本；原本停在「今天」的，跟著換到新的一天
+let today=day;
+const wake=()=>{const t=ymd(new Date());if(t!==today){if(day===today)$('date').value=day=t;today=t}read();render()};
+['storage','pageshow','visibilitychange'].forEach(n=>addEventListener(n,wake));
 
 // 自我檢查
 console.assert(money(-1200)==='-$1,200'&&money(95)==='$95','money');

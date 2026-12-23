@@ -7,6 +7,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#A3231A">
 <title>珍多福｜掃碼點餐示範</title>
+<link rel="icon" href="img/icon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -19,6 +21,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html,body{height:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{font:17px/1.6 "Noto Sans TC",system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.02em;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 button{font:inherit;color:inherit}
@@ -47,7 +50,7 @@ iframe{flex:1;width:100%;min-height:560px}
 @media (max-width:900px){
   body{height:auto}
   .tabs{display:flex}
-  .stage{padding:0 16px 16px}
+  .stage{padding:0}
   .phone,.pad{width:100%}
   .pane > b{display:none}
   .pane iframe{border:0;border-radius:0;height:calc(100dvh - 150px);flex:none}
@@ -59,7 +62,7 @@ iframe{flex:1;width:100%;min-height:560px}
 <div class="intro">
   <div>
     <h1>客人掃碼點餐，<span>單直接跳到櫃台</span></h1>
-    <p>左邊用客人的身分點餐、送出，右邊老闆按「接單」，收完錢按「已結帳」，這筆就自動記進帳本。</p>
+    <p>先用客人的身分點餐、送出，老闆那邊按「接單」，收完錢按「已結帳」，這筆就自動記進帳本。</p>
   </div>
   <div class="ctl" id="seats"><small>客人坐在</small></div>
 </div>
@@ -98,6 +101,9 @@ const tab=p=>{$('pPhone').classList.toggle('on',p==='phone');$('pPad').classList
 $('tPhone').onclick=()=>tab('phone');$('tPad').onclick=()=>tab('pad');
 const badge=()=>{const n=ZO.orders().filter(o=>o.st==='new').length;$('badge').textContent=n?`(${n})`:''};
 addEventListener('storage',badge);
+// 手機：在裡面點了東西，就把分頁捲到最上面，下面的「送出點餐」才看得到
+const up=()=>{if(innerWidth<=900)document.querySelector('.tabs').scrollIntoView()};
+for(const f of [$('fPhone'),$('fPad')]){const on=()=>f.contentWindow.addEventListener('click',up);on();f.addEventListener('load',on)}
 ZO.tables();load();badge();
 }
 </script>
