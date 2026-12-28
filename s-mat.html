@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
 <style>
+/* 照片從右邊滑進來時比手機寬，在這裡裁掉，不然整頁會縮一下 */
+main{overflow-x:clip}
 /* 竹蓆風格：店家每張菜色照片都擺在同一張竹蓆上，旁邊放著藏青色的筆記本。整頁照片當主角排成型錄，顏色就取那本筆記本的藏青配白飯杯的白。 */
 :root{--bg:#EEF0F3;--card:#FFFFFF;--ink:#131A25;--soft:#4B5666;--line:#D5DAE1;--navy:#1E3250;--navy-d:#14233A;--m:clamp(16px,4vw,56px)}
 *{box-sizing:border-box;margin:0;padding:0}
